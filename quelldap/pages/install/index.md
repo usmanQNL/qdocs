@@ -16,6 +16,7 @@ The UI and the API must come from the same release.
 1. Run `quelldap-<version>-windows-x64-setup.exe` and pick the role.
 2. The installer registers and starts the services `quelldap-api` and `quelldap-ui`.
 3. Settings are in `C:\ProgramData\QuellDAP\.env` (API) and `C:\ProgramData\QuellDAP\ui.env` (Admin UI).
+4. Only administrators and the services can open `C:\ProgramData\QuellDAP`, so edit these files from an elevated editor.
 
 ## Linux
 

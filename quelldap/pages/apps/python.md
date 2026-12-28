@@ -343,7 +343,7 @@ Run it with `uvicorn server:app --port 5001`. Sign-in starts at `/auth/login`, a
 
 ## Versioning and licence
 
-Semantic versioning. 0.3.0 adds `send_email` and `email_status`. 0.2.0 adds stored sessions, `current_user`, group IDs, `get_department` and `changes`. Code written for
+Semantic versioning. 0.3.1 is a security release; upgrade to it. 0.3.0 adds `send_email` and `email_status`. 0.2.0 adds stored sessions, `current_user`, group IDs, `get_department` and `changes`. Code written for
 0.1.0 keeps working. Before 1.0, a minor version may change the markup. The data hooks are kept.
 
 Apache-2.0. See `LICENSE`.

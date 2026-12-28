@@ -206,7 +206,7 @@ matters.
 ## Embedded login form
 
 With `loginStrategy="none"`, `LoggedInUser` shows a form that posts the password straight to QuellDAP, handles the
-second factor, and gives the sealed token to your server's `/login-token`. Use `LoginForm` for your own layout:
+second factor, and gives the sealed token to your server's `/login-token`. It asks your server's `/login-state` for a new state before each sign-in. Use `LoginForm` for your own layout:
 
 ```jsx
 import { LoginForm } from "@pigeonholes/quelldap";
