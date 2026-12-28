@@ -1,6 +1,6 @@
 # quelldap
 
-Python helpers for apps that sign users in through [QuellDAP](../index.md). One package,
+Python helpers for apps that sign users in through [QuellDAP](https://docs.pigeonholes.dev/quelldap/). One package,
 three parts:
 
 - **Sign-in** (`LoggedInUser`): the server side of sign-in. Builds the sign-in URL, checks the return, and opens the

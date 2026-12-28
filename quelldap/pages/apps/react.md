@@ -1,6 +1,6 @@
 # @pigeonholes/quelldap
 
-Typed React components that sign users in through [QuellDAP](../index.md), plus
+Typed React components that sign users in through [QuellDAP](https://docs.pigeonholes.dev/quelldap/), plus
 client calls to search people and departments and read the org chart. The components are unstyled: you bring
 the look. The package ships ESM with TypeScript types.
 

@@ -1,6 +1,6 @@
 site_name: QuellDAP documentation
 site_description: Install, run and connect apps to QuellDAP.
-site_url: https://usmanqnl.github.io/qdocs/quelldap/
+site_url: https://docs.pigeonholes.dev/quelldap/
 docs_dir: pages
 theme:
   name: material
