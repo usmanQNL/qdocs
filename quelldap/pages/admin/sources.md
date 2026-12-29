@@ -78,3 +78,6 @@
   | Field | Editable | Meaning |
   |---|---|---|
   | Message | Yes | Free text shown to users who ask to reset their password for this source. Empty uses the default. |
+
+## Reset a source {#source-reset}
+Clears this source's cached users and groups after you confirm. Run a sync to fill it again. AD is not changed.

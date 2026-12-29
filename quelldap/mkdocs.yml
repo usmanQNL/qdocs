@@ -30,49 +30,49 @@ plugins:
   - search
   - redirects:
       redirect_maps:
-        docs/about.md: admin/settings.md
-        docs/about-license.md: admin/settings.md
+        docs/about.md: admin/settings.md#about
+        docs/about-license.md: admin/settings.md#about-license
         docs/access-set-editor.md: admin/permission-sets.md#access-set-editor
         docs/access-sets.md: admin/permission-sets.md#access-sets
         docs/account.md: admin/sign-in.md#account
-        docs/account-language.md: admin/sign-in.md
-        docs/account-sessions.md: admin/sign-in.md
+        docs/account-language.md: admin/sign-in.md#account-language
+        docs/account-sessions.md: admin/sign-in.md#account-sessions
         docs/admin-add.md: admin/admins.md#admin-add
-        docs/admin-confirm.md: admin/admins.md
+        docs/admin-confirm.md: admin/admins.md#admin-confirm
         docs/admin-key.md: admin/admins.md#admin-key
         docs/admins.md: admin/admins.md#admins
         docs/attribute-edit.md: admin/attributes.md#attribute-edit
         docs/attribute-editable.md: admin/attributes.md#attribute-edit
         docs/attribute-new.md: admin/attributes.md#attribute-new
         docs/attributes.md: admin/attributes.md#attributes
-        docs/bulk-confirm.md: admin/users.md
-        docs/bulk-outcome.md: admin/users.md
+        docs/bulk-confirm.md: admin/users.md#bulk-confirm
+        docs/bulk-outcome.md: admin/users.md#bulk-outcome
         docs/change-password.md: admin/sign-in.md#change-password
         docs/check-membership.md: admin/checks.md#check-membership
         docs/check-permissions.md: admin/checks.md#check-permissions
-        docs/client-app-access.md: admin/client-apps.md#client-apps
-        docs/client-app-attributes.md: admin/client-apps.md
-        docs/client-app-branding.md: admin/client-apps.md#client-apps
-        docs/client-app-branding-form.md: admin/client-apps.md#client-apps
-        docs/client-app-branding-preview.md: admin/client-apps.md#client-apps
-        docs/client-app-certificate-summary.md: admin/client-apps.md#client-apps
+        docs/client-app-access.md: admin/client-apps.md#client-app-access
+        docs/client-app-attributes.md: admin/client-apps.md#client-app-attributes
+        docs/client-app-branding.md: admin/client-apps.md#client-app-branding
+        docs/client-app-branding-form.md: admin/client-apps.md#client-app-branding-form
+        docs/client-app-branding-preview.md: admin/client-apps.md#client-app-branding-preview
+        docs/client-app-certificate-summary.md: admin/client-apps.md#client-app-certificate-summary
         docs/client-app-certificates.md: admin/client-apps.md#client-app-certificates
         docs/client-app-credentials.md: admin/client-apps.md#client-app-credentials
         docs/client-app-edit.md: admin/client-apps.md#client-app-register
-        docs/client-app-email-limit.md: admin/client-apps.md
-        docs/client-app-embed-origins.md: admin/client-apps.md#client-apps
-        docs/client-app-issued-certificate.md: admin/client-apps.md#client-apps
+        docs/client-app-email-limit.md: admin/client-apps.md#client-app-email-limit
+        docs/client-app-embed-origins.md: admin/client-apps.md#client-app-embed-origins
+        docs/client-app-issued-certificate.md: admin/client-apps.md#client-app-issued-certificate
         docs/client-app-register.md: admin/client-apps.md#client-app-register
-        docs/client-app-secret.md: admin/client-apps.md#client-apps
-        docs/client-app-section-access.md: admin/client-apps.md
-        docs/client-app-section-basics.md: admin/client-apps.md
-        docs/client-app-section-credentials.md: admin/client-apps.md
-        docs/client-app-section-navbar.md: admin/client-apps.md
-        docs/client-app-section-sign-in.md: admin/client-apps.md
-        docs/client-app-section-sign-in-security.md: admin/client-apps.md
-        docs/client-app-translations.md: admin/client-apps.md#client-apps
+        docs/client-app-secret.md: admin/client-apps.md#client-app-secret
+        docs/client-app-section-access.md: admin/client-apps.md#client-app-section-access
+        docs/client-app-section-basics.md: admin/client-apps.md#client-app-section-basics
+        docs/client-app-section-credentials.md: admin/client-apps.md#client-app-section-credentials
+        docs/client-app-section-navbar.md: admin/client-apps.md#client-app-section-navbar
+        docs/client-app-section-sign-in.md: admin/client-apps.md#client-app-section-sign-in
+        docs/client-app-section-sign-in-security.md: admin/client-apps.md#client-app-section-sign-in-security
+        docs/client-app-translations.md: admin/client-apps.md#client-app-translations
         docs/client-apps.md: admin/client-apps.md#client-apps
-        docs/confirm-dialog.md: admin/users.md
+        docs/confirm-dialog.md: admin/users.md#confirm-dialog
         docs/custom-attribute-values.md: admin/attributes.md#custom-attribute-values
         docs/dashboard.md: admin/dashboard.md#dashboard
         docs/department-edit.md: admin/departments.md#department-new
@@ -82,7 +82,7 @@ plugins:
         docs/directory-changes.md: admin/departments.md#directory-changes
         docs/email-log.md: admin/activity.md#email-log
         docs/endpoints.md: admin/single-sign-on.md#endpoints
-        docs/full-sync-clear-passwords-dialog.md: admin/dashboard.md
+        docs/full-sync-clear-passwords-dialog.md: admin/dashboard.md#full-sync-clear-passwords-dialog
         docs/group-details.md: admin/groups.md#group-details
         docs/group-details-sign-in-name.md: admin/groups.md#group-details
         docs/group-new.md: admin/groups.md#group-new
@@ -94,20 +94,20 @@ plugins:
         docs/hosted-login-return.md: admin/hosted-pages.md#hosted-login-message
         docs/hosted-login-sign-in.md: admin/hosted-pages.md#hosted-login-sign-in
         docs/hosted-login-step-up.md: admin/hosted-pages.md#hosted-login-sign-in
-        docs/listener-only.md: admin/sign-in.md
-        docs/local-photo.md: admin/users.md
-        docs/local-user-edit.md: admin/users.md
-        docs/local-user-reports.md: admin/users.md
-        docs/log-entry.md: admin/activity.md
+        docs/listener-only.md: admin/sign-in.md#listener-only
+        docs/local-photo.md: admin/users.md#local-photo
+        docs/local-user-edit.md: admin/users.md#local-user-edit
+        docs/local-user-reports.md: admin/users.md#local-user-reports
+        docs/log-entry.md: admin/activity.md#log-entry
         docs/login.md: admin/sign-in.md#login
         docs/login-form-hosted-sso.md: admin/single-sign-on.md#login-form-settings
         docs/login-form-mfa-policy.md: admin/single-sign-on.md#login-form-settings
         docs/login-form-mode.md: admin/single-sign-on.md#login-form-settings
         docs/login-form-send-users.md: admin/single-sign-on.md#login-form-settings
         docs/login-form-settings.md: admin/single-sign-on.md#login-form-settings
-        docs/login-takeover.md: admin/sign-in.md
+        docs/login-takeover.md: admin/sign-in.md#login-takeover
         docs/logs.md: admin/activity.md#logs
-        docs/member-picker.md: admin/groups.md
+        docs/member-picker.md: admin/groups.md#member-picker
         docs/mfa-recovery-codes.md: admin/hosted-pages.md#mfa-recovery-codes
         docs/mfa-setup.md: admin/hosted-pages.md#mfa-setup
         docs/mfa-setup-start.md: admin/hosted-pages.md#mfa-setup-start
@@ -116,7 +116,7 @@ plugins:
         docs/oidc.md: admin/single-sign-on.md#oidc
         docs/oidc-sign-in.md: admin/hosted-pages.md#oidc-sign-in
         docs/org-chart.md: admin/org-chart.md#org-chart
-        docs/profile.md: admin/sign-in.md
+        docs/profile.md: admin/sign-in.md#profile
         docs/reset-message.md: admin/sources.md#reset-message
         docs/self-mfa.md: admin/admins.md#self-mfa
         docs/settings.md: admin/settings.md#settings
@@ -133,8 +133,8 @@ plugins:
         docs/settings-languages.md: admin/settings.md#settings-languages
         docs/settings-ldap-directory.md: admin/settings.md#settings-ldap-directory
         docs/settings-ldap-listener.md: admin/settings.md#settings-ldap-listener
-        docs/settings-license.md: admin/settings.md
-        docs/settings-license-updates.md: admin/settings.md
+        docs/settings-license.md: admin/settings.md#settings-license
+        docs/settings-license-updates.md: admin/settings.md#settings-license-updates
         docs/settings-local-users.md: admin/settings.md#settings-local-users
         docs/settings-logging.md: admin/settings.md#settings-logging
         docs/settings-login-form-css.md: admin/settings.md#settings-login-form-page
@@ -149,7 +149,7 @@ plugins:
         docs/settings-password-checks.md: admin/settings.md#settings-password-checks
         docs/settings-password-policy.md: admin/settings.md#settings-password-policy
         docs/settings-reset-local.md: admin/settings.md#settings-reset-local
-        docs/settings-reset-local-confirm.md: admin/settings.md
+        docs/settings-reset-local-confirm.md: admin/settings.md#settings-reset-local-confirm
         docs/settings-safety.md: admin/settings.md#settings-safety
         docs/settings-scheduler-timezone.md: admin/settings.md#settings-scheduler-timezone
         docs/settings-security.md: admin/settings.md#settings-security
@@ -158,36 +158,36 @@ plugins:
         docs/settings-sync-schedule.md: admin/settings.md#settings-sync-schedule
         docs/settings-ui-server-key.md: admin/settings.md#settings-network-https
         docs/settings-ui-server-ldap-relay.md: admin/settings.md#settings-ui-server-ldap-relay
-        docs/settings-update.md: admin/settings.md
+        docs/settings-update.md: admin/settings.md#settings-update
         docs/setup.md: admin/sign-in.md#setup
-        docs/setup-token-add.md: admin/admins.md
-        docs/setup-token-key.md: admin/admins.md
-        docs/setup-token-revoke.md: admin/admins.md
+        docs/setup-token-add.md: admin/admins.md#setup-token-add
+        docs/setup-token-key.md: admin/admins.md#setup-token-key
+        docs/setup-token-revoke.md: admin/admins.md#setup-token-revoke
         docs/setup-tokens.md: admin/admins.md#setup-tokens
-        docs/single-sign-on-mfa-policy.md: admin/client-apps.md
-        docs/single-sign-on-oidc.md: admin/single-sign-on.md#endpoints
-        docs/single-sign-on-saml.md: admin/single-sign-on.md#endpoints
-        docs/single-sign-on-saml-values.md: admin/single-sign-on.md#endpoints
+        docs/single-sign-on-mfa-policy.md: admin/client-apps.md#single-sign-on-mfa-policy
+        docs/single-sign-on-oidc.md: admin/single-sign-on.md#oidc
+        docs/single-sign-on-saml.md: admin/single-sign-on.md#saml
+        docs/single-sign-on-saml-values.md: admin/single-sign-on.md#saml
         docs/single-sign-on-scoped-urls.md: admin/single-sign-on.md#endpoints
         docs/source-account-links.md: admin/sources.md#source-edit
         docs/source-edit.md: admin/sources.md#source-edit
         docs/source-new.md: admin/sources.md#source-new
-        docs/source-reset.md: admin/sources.md
+        docs/source-reset.md: admin/sources.md#source-reset
         docs/source-sync-schedule.md: admin/settings.md#source-sync-schedule
         docs/source-trust-certificate.md: admin/sources.md#source-trust-certificate
         docs/sources.md: admin/sources.md#sources
-        docs/temporary-password.md: admin/users.md
+        docs/temporary-password.md: admin/users.md#temporary-password
         docs/test-email.md: admin/checks.md#test-email
-        docs/test-email-result.md: admin/activity.md
+        docs/test-email-result.md: admin/activity.md#test-email-result
         docs/test-sign-in.md: admin/checks.md#test-sign-in
-        docs/ui-mode-switch.md: admin/sign-in.md
-        docs/update-ready.md: admin/settings.md
+        docs/ui-mode-switch.md: admin/sign-in.md#ui-mode-switch
+        docs/update-ready.md: admin/settings.md#update-ready
         docs/user-details.md: admin/users.md#user-details
         docs/user-details-external.md: admin/users.md#user-details
         docs/user-details-sign-in-name.md: admin/users.md#user-details
         docs/user-mfa.md: admin/admins.md#user-mfa
         docs/users.md: admin/users.md#users
-        docs/users-departments.md: admin/users.md
+        docs/users-departments.md: admin/users.md#users-departments
 nav:
   - Home: index.md
   - Install:

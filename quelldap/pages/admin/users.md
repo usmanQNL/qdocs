@@ -76,3 +76,27 @@
   | Must choose a new password at first sign-in | Yes | On by default. |
 - **Read-only info:** the container where the user is created (users container) and the sign-in name `username@<upn suffix>`.
 - **Button:** Create user. A temporary password, when generated, is shown once with a copy button.
+
+## Departments filter {#users-departments}
+Pick one or more departments under the filters. The table shows users in any of them.
+
+## Bulk actions {#bulk-confirm}
+Select users, then pick an action. A dialog says how many of them will change before anything happens.
+
+## Bulk results {#bulk-outcome}
+After a bulk action, lists each user's result, with the reason for any that were skipped.
+
+## Confirmations {#confirm-dialog}
+Every delete, and other actions that need care, ask you to confirm first.
+
+## Temporary password {#temporary-password}
+Shown once after you create a local user or reset a password. Copy it then. The person must change it at first sign-in if that option is on.
+
+## Photo {#local-photo}
+Set or remove a JPEG photo (100 KB at most) for a user or local group. A photo you set for a directory user is kept in QuellDAP only.
+
+## Edit a local user {#local-user-edit}
+On the **Edit** tab of a local user: names, email, title, department, phone, mobile, last day and manager, then **Save**.
+
+## Direct reports {#local-user-reports}
+A read-only list, on a local user's details, of the people who report to them.

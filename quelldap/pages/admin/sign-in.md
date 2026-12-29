@@ -57,3 +57,22 @@
   | Current password, New password, New password again | Yes | Change form. Only shown for QuellDAP accounts. AD accounts see "Change it there" instead. |
 - **Buttons:** Show my account (sign-in), Change password, Done (clears the page, no session is kept).
 - **Note:** after a successful password change the old password no longer works here; the page asks for the new one.
+
+## Another admin is signed in {#login-takeover}
+Only one admin is signed in at a time. You see who it is and can log them out after confirming. They are told who signed them out, and it is written to the activity log.
+
+## Admin UI on or listener only {#ui-mode-switch}
+The switch in the left menu turns the Admin UI off on this UI server. The LDAP listener, sign-in and app sign-in keep working.
+
+## Listener-only page {#listener-only}
+Shown while the Admin UI is off on this server. Use the switch to turn it back on.
+
+## Profile {#profile}
+People see their profile at `/profile`. Local users can edit their name, email, department, title, phone, mobile and photo.
+Directory users see theirs read-only. Custom attributes marked as editable can be changed by the person.
+
+## Signed-in sessions {#account-sessions}
+On the account page: the person's sign-in sessions, with **End** for one and **Sign out everywhere**.
+
+## Language {#account-language}
+On the account page, people choose the language for their sign-in pages.

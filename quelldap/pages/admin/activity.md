@@ -31,3 +31,9 @@
   | Time | When it was raised. |
   | Body | Detail text (monospaced). |
   | Mark read | Marks one notification read. Dimmed once read. |
+
+## Log entry {#log-entry}
+Click a log row to see the full message, time, user and area.
+
+## Test email result {#test-email-result}
+After **Test email** sends, the result says whether the mail server accepted it, or why not.

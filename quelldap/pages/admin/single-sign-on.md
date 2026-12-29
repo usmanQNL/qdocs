@@ -15,7 +15,7 @@
 
   Return URLs, groups, two-step verification and sign-out URLs are not on this page. They are set in the app's form under Client apps (`client-app-section-sign-in`, `client-app-section-sign-in-security`).
 
-### SAML 2.0 (right card, per app)
+### SAML 2.0 (right card, per app) {#saml}
   | Field | Editable | Meaning |
   |---|---|---|
   | Entity ID | Yes | The app's SAML entity identifier (SP entity ID). |

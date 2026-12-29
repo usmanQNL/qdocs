@@ -57,3 +57,6 @@
   | External | Yes (switch) | Its members, also those in groups inside it, are vendors, clients or other outsiders. Apps are told. Not together with Secret. |
   | Secret | Yes (switch) | Hidden from apps and from LDAP. It still grants permissions and sign-in. |
 - **Button:** Create group. Opens the new group's details.
+
+## Add members {#member-picker}
+On a local group's **Manage** tab, search for users from any source, AD groups or other local groups and add them.

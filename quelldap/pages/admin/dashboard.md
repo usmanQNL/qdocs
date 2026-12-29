@@ -39,3 +39,6 @@
   | Users / Groups | Objects written by this run. |
   | Deleted | Objects removed by this run. |
 - **Source filter** (above the table, shown with two or more sources): All sources (default), or one source ID.
+
+## Full sync and clear passwords {#full-sync-clear-passwords-dialog}
+Confirms a full sync that also expires every stored AD password, so each person's next sign-in is checked with AD.

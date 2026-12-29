@@ -227,3 +227,24 @@ The heading and message are plain text.
 ### Profile and password page style {#settings-self-pages}
 Plain CSS, up to 20,000 characters, for the Profile and Change password pages. After a change, people are sent
 back to the app they came from.
+
+## About {#about}
+Open **About** in the left menu to see the version, the update status and the licence. It is read-only.
+
+### Licence in About {#about-license}
+Shows the licence holder, tier, expiry, licensed features and the last online check-in, with a link to manage it in Settings.
+
+## License and updates {#settings-license-updates}
+The card under the security summary. It shows the licence and whether a newer release is available.
+
+### Licence file {#settings-license}
+**Upload license** installs a new licence file, with no restart. Earlier licences are kept, and **Restore** brings one back.
+
+### Prepare an update {#settings-update}
+On an installed copy, **Prepare update** downloads the new release, checks it and writes a database backup before anything is replaced.
+
+### Update ready {#update-ready}
+The dialog that appears when the update is prepared. Follow its steps to finish. See [Update and back up](../install/update-backup.md).
+
+### Confirm a reset {#settings-reset-local-confirm}
+Type `RESET` to enable **Reset local data**. See [Reset local data](#settings-reset-local).

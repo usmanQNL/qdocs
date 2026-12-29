@@ -49,3 +49,59 @@
   | PEM text box | Yes | Public certificate only, starting with `-----BEGIN CERTIFICATE-----`. Never paste a private key. |
   | File picker | Yes | Loads a `.crt`, `.pem` or `.cer` file into the text box. |
   | Add certificate | Action | Needs the client-certs licence feature. |
+
+## Sections of the app form
+
+### Basics {#client-app-section-basics}
+Name, description and what the app is allowed to do (its scopes).
+
+### Credentials, certificate and users {#client-app-section-credentials}
+The client ID, the secret and its rotation date, the client certificate and which users the app sees.
+
+### Secret {#client-app-secret}
+Shows the last characters of the secret and when to rotate it. The full secret is shown only when it is created.
+
+### Certificate summary {#client-app-certificate-summary}
+Whether a client certificate is required and how many are registered. Needs the Enterprise tier.
+
+### QuellDAP-issued certificate {#client-app-issued-certificate}
+QuellDAP can issue the app a certificate signed by its client CA. Download the `.p12` bundle and give it to the app.
+
+### Sign-in and return URLs {#client-app-section-sign-in}
+The addresses the app may be sent back to, and the sites that may show its sign-in form.
+
+### Two-step verification and sign-out {#client-app-section-sign-in-security}
+How often this app asks for the code again, and where it is told about sign-out (OpenID Connect).
+
+### Two-step verification for this app {#single-sign-on-mfa-policy}
+Everyone uses two-step verification. Here you set how long a code stays good for this app.
+
+### Permissions {#client-app-section-access}
+The permission sets on the app, the groups that may sign in and what each group may do.
+
+### Permissions and attributes {#client-app-access}
+Attach [permission sets](permission-sets.md) and groups, and pick the user and group attributes the app receives.
+
+### Attributes {#client-app-attributes}
+Pick which user and group attributes the app receives.
+
+### Navbar {#client-app-section-navbar}
+Whether the app has a tile in the navbar, and its launch address.
+
+### Daily email limit {#client-app-email-limit}
+Shown when the email scope is ticked: the most messages the app may send in a day.
+
+## Sign-in page look {#client-app-branding}
+Sets how the sign-in page looks for this app.
+
+### Look settings {#client-app-branding-form}
+Logo, accent colour, intro text and CSS. Plain text and images only.
+
+### Preview {#client-app-branding-preview}
+Shows the page as people will see it.
+
+### Name and intro in other languages {#client-app-translations}
+Set the keys shown here in a language file (Settings, Languages).
+
+### Sites that may show the sign-in form {#client-app-embed-origins}
+One origin per line. Only these pages may show the embedded form for this app.

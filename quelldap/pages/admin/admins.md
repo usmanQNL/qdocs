@@ -55,3 +55,15 @@
   |---|---|---|
   | Status text | No | On (with recovery codes left) or off. |
   | Turn off | Action (confirmation) | For a person who lost their authenticator and whose identity has been confirmed. They can set it up again. |
+
+## Confirm an admin change {#admin-confirm}
+Deleting or changing an admin asks you to confirm.
+
+## New setup token {#setup-token-add}
+Give the token a name, an access level (read only, or set up apps) and a life of 1 to 90 days.
+
+## Copy the token {#setup-token-key}
+The token is shown once. Copy it into your tool's settings.
+
+## Revoke a token {#setup-token-revoke}
+Revoking stops the token at once.
