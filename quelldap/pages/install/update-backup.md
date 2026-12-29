@@ -12,7 +12,9 @@ Turn the update check off on the Settings page for servers with no internet acce
 
 ## Back up
 
-Keep these together, off the server:
+The **Backup** page makes one encrypted file with everything below, on a schedule or on demand. See [Backup](../admin/backup.md) and [Recover on a new machine](recover-new-machine.md).
+
+If you copy the files by hand, keep these together, off the server:
 
 - The database. With SQLite this is the `.db` file in the data folder; stop the service before you copy it.
   With PostgreSQL, MySQL or MariaDB, use your database's own backup tools.
