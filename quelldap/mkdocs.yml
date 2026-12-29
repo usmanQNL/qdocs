@@ -31,6 +31,12 @@ plugins:
   - redirects:
       redirect_maps:
         docs/about.md: admin/settings.md#about
+        docs/backup.md: admin/backup.md#backup
+        docs/backup-now.md: admin/backup.md#backup-now
+        docs/backup-schedule.md: admin/backup.md#backup-schedule
+        docs/backup-files.md: admin/backup.md#backup-files
+        docs/backup-check.md: admin/backup.md#backup-check
+        docs/backup-restore.md: admin/backup.md#backup-restore
         docs/about-license.md: admin/settings.md#about-license
         docs/access-set-editor.md: admin/permission-sets.md#access-set-editor
         docs/access-sets.md: admin/permission-sets.md#access-sets
@@ -197,6 +203,7 @@ nav:
       - Split deployment: install/split-deployment.md
       - Databases: guide/databases.md
       - Update and back up: install/update-backup.md
+      - Recover on a new machine: install/recover-new-machine.md
       - Settings file: install/settings-file.md
   - Administer:
       - Overview: admin/index.md
@@ -215,6 +222,7 @@ nav:
       - Endpoints and login form: admin/single-sign-on.md
       - Test and check pages: admin/checks.md
       - Settings: admin/settings.md
+      - Backup: admin/backup.md
       - Logs, email and notifications: admin/activity.md
       - Admins and tokens: admin/admins.md
       - Pages your users see: admin/hosted-pages.md
