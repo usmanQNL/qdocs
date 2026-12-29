@@ -12,7 +12,7 @@ and the licence files. Certificates are inside the database, encrypted with the 
 - Pick a folder on another machine (a network share) so a dead server does not take its backups with it.
 - Set a passphrase. It is stored encrypted so scheduled runs need no one to type it. Write it down somewhere
   other than the backup folder. Without it, no backup can be opened.
-- A failed run shows on this page and in the activity log. With an alerts licence it also sends an alert.
+- A failed run shows on this page and in the activity log. It is also emailed to the alert recipients set under Settings, Alerts (turn on Send alerts there). This works on every licence.
 
 ## Backup files {#backup-files}
 - The files in the backup folder, newest first. File names look like `quelldap-backup-20261229-023000.qdb`.
