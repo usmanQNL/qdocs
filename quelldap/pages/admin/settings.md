@@ -236,7 +236,7 @@ The card under the security summary. It shows the licence and whether a newer re
 ### Licence file {#settings-license}
 **Upload license** installs a new licence file, with no restart. Earlier licences are kept, and **Restore** brings one back. There is no Restore button for a licence that has expired or been revoked.
 
-If a licence is revoked, paid features turn off at once, and seven days later your users can no longer sign in to your apps. A banner on every Admin UI page shows the date. The Admin UI stays open so you can upload a new licence. Being offline, seat limits and expiry never stop sign-ins.
+If a licence is revoked, paid features turn off at once, and seven days later your users can no longer sign in to your apps. A banner on every Admin UI page shows the date. The Admin UI stays open so you can upload a new licence. Being offline, seat limits and expiry never stop sign-ins. For severe misuse the licence holder can revoke immediately, and sign-ins then stop at the next check with no seven days. QuellDAP also tells the licensing server when a licence file is refused because its signature does not match: the licence ID, the reason and the time, never the file.
 
 ### Prepare an update {#settings-update}
 On an installed copy, **Prepare update** downloads the new release, checks it and writes a database backup before anything is replaced.
