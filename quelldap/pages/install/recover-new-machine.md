@@ -45,10 +45,14 @@ The stored directory passwords and certificate keys are encrypted with the secre
 writing anything: "The secret key does not open the stored secrets". If you have no copy of the key, the directory sources
 must be entered again and the certificates uploaded again.
 
-## Keep a second machine ready (standby)
+## Keep a second machine ready (standby) {#standby-prepare}
 
 A standby machine restores the newest backup from the main server's folder every hour, so a takeover needs only a few
-clicks. It needs the Business licence feature. Set it up on the Backup page: choose **A standby**, the folder the main server
+clicks. It needs the Business licence feature.
+
+First give the standby the main server's secret key: follow steps 1 to 6 above on the standby, using a backup from the main
+server. `--with-config` also copies the main server's `.env`, so afterwards check its port and UI server key, and give the
+standby's UI server the same UI server key. Then set it up on the Backup page: choose **A standby**, the folder the main server
 writes to, and the passphrase. To take over, open the Backup page on the standby, choose **Take over as the active server** and
 type TAKEOVER. Then point DNS and the apps at the standby. Expect up to an hour of changes to be missing, plus any made on the
 old server after its last backup.
