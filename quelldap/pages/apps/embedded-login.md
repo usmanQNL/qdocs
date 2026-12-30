@@ -1,10 +1,10 @@
 # Embedded sign-in form
 
-`quelldap-login.js` defines `<quelldap-login>`, a sign-in form you can drop into your own page. It draws QuellDAP's branded form (logo, accent colour, intro and custom CSS set in Client Apps > Look), and sends the username and password to QuellDAP only.
+`quelldap-login.js` defines `<quelldap-login>`, a sign-in form you can drop into your own page. It draws QuellDAP's branded form (the app's logo and intro, and the shared accent colour and CSS), and sends the username and password to QuellDAP only.
 
 ## Set it up
 
-1. In QuellDAP, open Client Apps, turn on the hosted login form for the app, and set the **Look** (accent, logo, intro, CSS).
+1. In QuellDAP, open Client apps, Edit, Sign-in, add your page's origin and turn on the login form. Set the logo and intro on the General tab, and the shared colour and CSS with the QuellDAP sign-in page button.
 2. Add the origin of your page (for example `https://portal.example.com`) as an embedding origin for the app. QuellDAP refuses every other origin. The app's return URLs and Return URL must sit on one of these origins too.
 3. Copy `quelldap-login.js` into your site. Add `<quelldap-login src="https://auth.example.com" app-id="qdl_..." state="...">`.
 4. Listen for `quelldap-token`. Send the token to your server straight away, and open it there with the app's login key, as in `examples/login-form`. Check the `state` you made and stored.

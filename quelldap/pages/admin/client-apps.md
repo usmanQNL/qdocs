@@ -4,7 +4,7 @@
 - **QuellDAP certificate (`client-app-issued-certificate`):** in the app's certificates dialog. Issue (or issue a new one, which replaces the old), Download bundle (one .p12 file with the app's certificate, key and the client CA, with a password shown again here), and Revoke (unpins the certificate from the app). The admin distributes the bundle; QuellDAP does not send it anywhere.
 - **Route:** `/clients`
 - **Purpose:** Applications allowed to call QuellDAP. Each app gets a client ID and secret for its `.env`, and can be scoped, certified, and given login and attribute settings.
-- **Header:** Register app (button) opens the register dialog.
+- **Header:** [QuellDAP sign-in page](#sign-in-page) sets the look shared by every app. Register app opens the register dialog.
 - **Table** (one row per app). Kept short on purpose: everything else is on the Edit form.
   | Column | Editable | Meaning |
   |---|---|---|
@@ -12,22 +12,16 @@
   | Client ID | No | Public identifier the app sends. |
   | Scopes | No | What the app may call: badges such as `access`, `ldap`, `sso`. |
   | Enabled | Yes (switch) | Turns the app on or off. A disabled app cannot call QuellDAP. |
-  | Look | Opens dialog | Sign-in page look for the app (see `client-app-branding`). |
-  | Login | Opens dialog | Login form settings for the app (see `login-form-settings`). |
-  | Edit | Opens dialog | Every other setting, including credentials, certificate, disabled users and attributes (see `client-app-edit`). |
+  | Edit | Opens dialog | Every setting of the app, in three tabs: General, Sign-in, Permissions and API. |
   | Delete (trash icon) | Action (confirmation) | Deletes the app. It can no longer call QuellDAP. |
 
 
 ## Register an app and Edit {#client-app-register}
-- **Opened from:** `client-apps` (Register app, or Edit on a row). One form for both; Edit saves every setting at once. Register shows the credentials dialog with the secret afterwards.
-- **Basics:** Name (required), Description, This app may use (scope checkboxes; at least one). Defaults to `access`.
-- **Sign-in and return URLs:** Embedding origins (one per line; gated by `sso` and `custom-login-form-and-navbar`). Return URLs (one per line; shown when OpenID Connect is ticked; gated by `sso`). Return URLs must be on an embedding origin. Below them, when OpenID Connect is ticked, the card "Two-step verification and sign-out" (`client-app-section-sign-in-security`): strict MFA or accept the risk (with a recorded acknowledgement), the MFA window in minutes when strict, and back-channel and front-channel logout URLs (HTTPS, or localhost). The card has no button of its own: its values save with the form's one Save button. Shown after the app is saved. A note explains that single sign-on works through a central QuellDAP session shared by every app that uses it, and that sign-out URLs are optional.
-- **Email limit** (`client-app-email-limit`, shown when the `email` scope is ticked): emails this app may send in 24 hours (1 to 100000, default 500). The `email` checkbox needs the `app-email` licence feature; `email-outside` can be ticked only with `email`.
-- **Permissions:** Permission sets (checkboxes), groups with their values, user and group attributes to return. Only members of attached groups may sign in.
-- **Navbar:** This app is (Our own app, or QuellGather; QuellGather is disabled without `quellgather-support`, and only one app can be it), Show in navbar (switch, needs a launch URL) and Launch URL (must be on an embedding origin, or for QuellGather also on a return URL's site). Show in navbar and Launch URL are gated by `custom-login-form-and-navbar`, or by `quellgather-support` when the app is QuellGather. Gated fields are disabled with a note.
-- **Credentials, certificate and users** (`client-app-section-credentials`, Edit only): LDAP bind DN (when the app has one, read-only); Secret (last 4 characters, rotation due or date, previous secrets in the grace period) with Rotate secret and Revoke now (both confirmed); Client certificate summary ("Required", "N registered", "None") with Manage certificates (opens `client-app-certificates`); Disabled users in lists and member lists (Server default, Hide, Include; saved with the form); Last used (read-only); Attributes (opens `client-app-attributes`).
-- **Not on this form:** the login form (Login), the sign-in page look (Look), and SAML or MFA settings. Each keeps its own dialog or page.
-- **Button:** Register or Save. Cancel closes without saving.
+- **Opened from:** `client-apps` (Register app, or Edit on a row). One form for both, in three tabs. One Save button saves every tab.
+- **General:** name and description; the app's logo and intro text on the sign-in pages; navbar tile; secret, certificate and attributes.
+- **Sign-in:** sites that may show the sign-in form, two-step verification time, the login form, OpenID Connect and SAML 2.0.
+- **Permissions and API:** what the app may use, the API it can call, email limit, disabled users, permission sets, groups and attributes.
+- **Button:** Register or Save. Cancel closes without saving. Rotate key, Turn off, the secret buttons and Permissions act at once.
 
 ## App credentials {#client-app-credentials}
 - **Opened from:** after registering an app, or after rotating a secret.
@@ -67,14 +61,17 @@ Whether a client certificate is required and how many are registered. Needs the 
 ### QuellDAP-issued certificate {#client-app-issued-certificate}
 QuellDAP can issue the app a certificate signed by its client CA. Download the `.p12` bundle and give it to the app.
 
-### Sign-in and return URLs {#client-app-section-sign-in}
-The addresses the app may be sent back to, and the sites that may show its sign-in form.
+### Sites that may show the sign-in form {#client-app-section-sign-in}
+One origin per line, on the Sign-in tab. Only these pages may show the embedded form for this app.
 
 ### Two-step verification and sign-out {#client-app-section-sign-in-security}
 How often this app asks for the code again, and where it is told about sign-out (OpenID Connect).
 
 ### Two-step verification for this app {#single-sign-on-mfa-policy}
 Everyone uses two-step verification. Here you set how long a code stays good for this app.
+
+### What the app may use {#client-app-section-permissions}
+The first part of the Permissions and API tab.
 
 ### Permissions {#client-app-section-access}
 The permission sets on the app, the groups that may sign in and what each group may do.
@@ -91,17 +88,32 @@ Whether the app has a tile in the navbar, and its launch address.
 ### Daily email limit {#client-app-email-limit}
 Shown when the email scope is ticked: the most messages the app may send in a day.
 
-## Sign-in page look {#client-app-branding}
-Sets how the sign-in page looks for this app.
+## QuellDAP sign-in page {#sign-in-page}
+One look for every client app, opened with the **QuellDAP sign-in page** button above the app list. Every page ends with "Powered by QuellDAP".
 
-### Look settings {#client-app-branding-form}
-Logo, accent colour, intro text and CSS. Plain text and images only.
+### Accent colour {#sign-in-page-accent}
+The colour of the sign-in button. Needs the `sso` feature.
 
-### Preview {#client-app-branding-preview}
-Shows the page as people will see it.
+### Logo {#sign-in-page-logo}
+Shown for apps without their own logo. PNG, JPEG or WebP, at most 200 KB. Needs the `sso` feature.
+
+### Heading and message {#sign-in-page-heading}
+Text above the login form. `{app}` in the heading is the app's name. Plain text only.
+
+### Message {#sign-in-page-message}
+An optional line above the login form.
+
+### Custom CSS {#sign-in-page-css}
+Plain CSS for the sign-in pages. Nothing that loads files or runs code.
+
+### Preview {#sign-in-page-preview}
+Shows the colour, logo, heading and message before you save.
+
+## Logo and intro text {#client-app-branding}
+On the General tab: the app's own logo and intro text, so people can see which app they are signing in to. Needs the `sso` feature.
 
 ### Name and intro in other languages {#client-app-translations}
 Set the keys shown here in a language file (Settings, Languages).
 
-### Sites that may show the sign-in form {#client-app-embed-origins}
-One origin per line. Only these pages may show the embedded form for this app.
+## Login key {#client-app-login-key}
+Shown once when a login form is turned on or its key is rotated. Copy it into the app.

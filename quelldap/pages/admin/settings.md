@@ -220,10 +220,6 @@ attackers, but blocks staff who work remotely.
 ### Windows sign-in (Kerberos) {#settings-kerberos}
 Shows whether the Windows sign-in module is installed. The module is not available yet.
 
-### Hosted login form look and feel {#settings-login-form-page}
-Sets the CSS, heading and message of the hosted sign-in page. `{app}` in the heading is the app's name.
-The heading and message are plain text.
-
 ### Profile and password page style {#settings-self-pages}
 Plain CSS, up to 20,000 characters, for the Profile and Change password pages. After a change, people are sent
 back to the app they came from.

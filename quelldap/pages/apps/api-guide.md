@@ -368,6 +368,6 @@ Every person can turn on an authenticator app (TOTP) for their own account, loca
 
 ## Embedded sign-in form
 
-A web component, `examples/embedded-login/quelldap-login.js`, shows the branded sign-in form inside your own page. It calls `POST /api/embed/login` and `POST /api/embed/login/step-up` from the browser. Both accept only the origins registered for the app (Client Apps > Look). See `examples/embedded-login/README.md`.
+A web component, `examples/embedded-login/quelldap-login.js`, shows the branded sign-in form inside your own page. It calls `POST /api/embed/login` and `POST /api/embed/login/step-up` from the browser. Both accept only the origins registered for the app (Client apps, Edit, Sign-in). See `examples/embedded-login/README.md`.
 
 Your own form is supported too: your page draws it and calls the same endpoints, with the headless helper `examples/custom-login/quelldap-auth.js`. The password still goes only to QuellDAP. The app's embedding origins are the one registry for the app: its OIDC/SSO Return URLs, return URLs and Return URL must each sit on one of them, and the API refuses any other. There is no server-side password route that takes an app secret.
