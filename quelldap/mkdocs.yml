@@ -17,6 +17,7 @@ theme:
       toggle: {icon: material/brightness-4, name: Switch to light mode}
   features: [navigation.tabs, navigation.top, navigation.footer, content.code.copy, search.suggest, search.highlight]
   font: false
+  custom_dir: overrides
 extra_css:
   - assets/name.css
 markdown_extensions:
@@ -35,6 +36,12 @@ plugins:
         docs/about.md: admin/settings.md#about
         docs/backup.md: admin/backup.md#backup
         docs/backup-now.md: admin/backup.md#backup-now
+        docs/backup-setup.md: admin/backup.md#backup-setup
+        docs/backup-standby.md: admin/backup.md#backup-standby
+        docs/backup-standby-setup.md: admin/backup.md#backup-standby-setup
+        docs/backup-restore-confirm.md: admin/backup.md#backup-restore
+        docs/backup-takeover-confirm.md: admin/backup.md#backup-standby
+        docs/revoked-banner.md: admin/settings.md#settings-license
         docs/backup-schedule.md: admin/backup.md#backup-schedule
         docs/backup-files.md: admin/backup.md#backup-files
         docs/backup-check.md: admin/backup.md#backup-check
