@@ -1,10 +1,10 @@
 # Connection security
 
-Three layers protect what travels between apps, QuellDAP and AD.
+Three layers protect what travels between apps, <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> and AD.
 
 ### HTTPS only
 
-QuellDAP refuses plain HTTP with `403` and sends HSTS on every HTTPS response.
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> refuses plain HTTP with `403` and sends HSTS on every HTTPS response.
 Either let it serve TLS itself on port 443. Set the certificate and key on the Settings page
 of the Admin UI (HTTPS certificate): upload your CA-issued certificate (include intermediates)
 and key, or generate a self-signed one. The first start makes a self-signed certificate if
@@ -17,7 +17,7 @@ QUELLDAP_PORT=443
 then `python -m app` (TLS 1.2 or newer). `QUELLDAP_TLS_CERT_FILE` / `QUELLDAP_TLS_KEY_FILE` in
 `.env` are the first-run default and are used until a certificate is saved in the Admin UI. Or put it behind IIS, nginx or a load
 balancer that terminates TLS, list that proxy's address under
-**Settings → Network and HTTPS** (trusted proxies), and QuellDAP listens on 127.0.0.1 and believes
+**Settings → Network and HTTPS** (trusted proxies), and <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> listens on 127.0.0.1 and believes
 only that proxy's `X-Forwarded-Proto`. `python -m app` will not start without a
 certificate or a trusted proxy; `QUELLDAP_ALLOW_HTTP=true` is for development.
 
@@ -31,7 +31,7 @@ all of this.
 `/api/auth/validate` refuses plain passwords by default. Apps fetch
 `GET /api/auth/public-key` and send `password_jwe`: the password encrypted as a
 compact JWE (RSA-OAEP-256 + A256GCM) carrying `{password, nonce, iat, username}`.
-QuellDAP decrypts it in memory and rejects it if it is older than 60 seconds,
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> decrypts it in memory and rejects it if it is older than 60 seconds,
 its nonce was used before, or it was made for another username, so a captured
 request can't be replayed, and proxies or request logs never see the password.
 The key pair lives in `data/keys/` (owner-only), is replaced every 30 days, and

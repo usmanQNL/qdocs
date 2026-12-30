@@ -2,7 +2,7 @@
 
 ## Sent email {#email-log}
 - **Route:** `/email-log`
-- **Purpose:** Email that client apps sent through QuellDAP in the last 90 days. The message text is never shown.
+- **Purpose:** Email that client apps sent through <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> in the last 90 days. The message text is never shown.
 - **Header:** Status filter (All, Waiting, Sent, Failed).
 - **Table:** When, App, To, Subject, Status (with the last error). Read-only; refreshes every 30 seconds.
 

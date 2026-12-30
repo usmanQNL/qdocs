@@ -1,4 +1,4 @@
-# QuellDAP API reference
+# <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> API reference
 
 Base URL: `https://<host>` (port 443; interactive docs at `/docs`). All bodies are JSON (the access checks also take form fields).
 Plain HTTP is refused with `403` (see [Transport](#transport)).
@@ -86,7 +86,7 @@ and changes a **local** user's password. AD users change their password in AD.
 These are for the public pages `/account` and `/change-password`, where a person signs in with their own password.
 There is no session: the password is checked on every call, with the same lockout and per-address throttling as sign-in.
 
-- `POST /api/self/profile` takes `username` and `password_jwe` (or `password`). It returns `user`, `groups` (AD and local, with `membership` and `source`) and `password` (`managedBy`, plus `changedAt`, `expiresAt` and `policy` for local users). `401` for a wrong password, `403` when the account is disabled or must change its password, `404` when a valid AD user is not in QuellDAP's cache.
+- `POST /api/self/profile` takes `username` and `password_jwe` (or `password`). It returns `user`, `groups` (AD and local, with `membership` and `source`) and `password` (`managedBy`, plus `changedAt`, `expiresAt` and `policy` for local users). `401` for a wrong password, `403` when the account is disabled or must change its password, `404` when a valid AD user is not in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s cache.
 - `POST /api/self/change-password` takes the same body plus `new_password_jwe` (or `new_password`). Local users only.
 
 ## 2. Does the user hold a value on this app?
@@ -183,7 +183,7 @@ the field is missing, the server is older than this mark: don't read that as "no
 `GET /api/changes?since=<cursor>&types=user,group,department,membership&limit=500` (scope `directory`)
 
 Leave out `since` the first time to load everything. Save `cursor` after each page and send it as `since` the next
-time. While `hasMore` is `true`, ask again at once. Then ask about once a minute; QuellDAP looks for changes at most
+time. While `hasMore` is `true`, ask again at once. Then ask about once a minute; <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> looks for changes at most
 every 10 seconds.
 
 ```json
@@ -198,7 +198,7 @@ every 10 seconds.
 
 - Each object comes once, in its latest state, however often it changed. Applying an item twice does no harm.
 - User `status` is `active`, `disabled`, `expired` or `deleted`. End the person's access for anything but `active`.
-  `data` is `null` for deleted users and for users disabled in QuellDAP.
+  `data` is `null` for deleted users and for users disabled in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>.
 - User `data.external` says whether the person is an outsider (section 6). Use it instead of working it out from groups: it
   stays set after they leave.
 - Memberships are direct ones only. A group in a group comes as `memberType: "group"`; follow it in your app.
@@ -207,7 +207,7 @@ every 10 seconds.
 - `410` means the cursor can no longer be used: it is more than 90 days old, or the server was restored from a
   backup. Load everything again without `since`, then remove local objects that did not come.
 - After you copy a SQLite database file back by hand instead of using `python -m app.backup restore`, make apps load
-  everything again. QuellDAP cannot see that the file went back in time.
+  everything again. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> cannot see that the file went back in time.
 
 ## 8. Departments
 
@@ -315,7 +315,7 @@ certificate missing), `403` scope not allowed, plain HTTP, or not called with an
 
 ## Hosted sign-in: central session, MFA and sign-out (OIDC apps, Business tier)
 
-Every sign-in through QuellDAP's own sign-in page uses the central QuellDAP session, so one sign-in covers every connected app. Custom login forms never use it. The
+Every sign-in through <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s own sign-in page uses the central <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> session, so one sign-in covers every connected app. Custom login forms never use it. The
 app-side guide is [docs/sso/OIDC-CHEATSHEET.md](../apps/oidc-guide.md); this section lists the endpoints.
 
 * `GET /api/oidc/authorize`: accepts `prompt` (`login`, `none`), `max_age` (seconds) and `acr_values`. `acr_values=urn:quelldap:acr:mfa` forces a second factor. With `prompt=none` the result is `login_required` or `interaction_required` (redirected to `redirect_uri`).
@@ -332,9 +332,9 @@ app-side guide is [docs/sso/OIDC-CHEATSHEET.md](../apps/oidc-guide.md); this sec
 
 ## Hosted login form (Business tier)
 
-Each app has a login mode, `loginMode` on `PUT /api/login/apps/{id}`: `supplied` (QuellDAP's login form, the default) or `custom` (the app collects the password itself through the embedded form). A custom app can't share the central sign-in session: `PUT /api/login/apps/{id}/hosted` refuses `hostedSso: true` for it, and switching the mode to custom turns the session off.
+Each app has a login mode, `loginMode` on `PUT /api/login/apps/{id}`: `supplied` (<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s login form, the default) or `custom` (the app collects the password itself through the embedded form). A custom app can't share the central sign-in session: `PUT /api/login/apps/{id}/hosted` refuses `hostedSso: true` for it, and switching the mode to custom turns the session off.
 
-For apps that cannot use OIDC or SAML. Users sign in on QuellDAP's login form and the app gets an
+For apps that cannot use OIDC or SAML. Users sign in on <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s login form and the app gets an
 AES-256-GCM token back by POST. The full token format, the checks an app must make and the samples
 are in [examples/login-form](../apps/login-form.md).
 
@@ -346,7 +346,7 @@ are in [examples/login-form](../apps/login-form.md).
 
 ## Stored AD passwords (verifiers), admin
 
-QuellDAP can keep an Argon2id hash of an AD password from a successful AD sign-in (Business tier, `ad-password-verifier`), so the next sign-in can be checked without AD. The status below is judged from sync data and age only. QuellDAP never tests the password against AD here.
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> can keep an Argon2id hash of an AD password from a successful AD sign-in (Business tier, `ad-password-verifier`), so the next sign-in can be checked without AD. The status below is judged from sync data and age only. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> never tests the password against AD here.
 
 * `GET /api/admin/users/verifier-status`: `{"items": {<guid>: {"status": "valid" | "expired" | "needs_refresh", "capturedAt": ...}}}`. Users not listed have none.
 * `DELETE /api/admin/users/{ident}/verifier`: remove one user's stored password. The next sign-in goes to AD. 409 when there is none or the account is local. The Users page bulk action calls this per selected user.
@@ -355,7 +355,7 @@ QuellDAP can keep an Argon2id hash of an AD password from a successful AD sign-i
 
 ## Two-step verification for people (Free)
 
-Every person can turn on an authenticator app (TOTP) for their own account, local or AD. The secret and recovery codes are kept in QuellDAP only.
+Every person can turn on an authenticator app (TOTP) for their own account, local or AD. The secret and recovery codes are kept in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> only.
 
 * `POST /api/self/mfa/status`, `/begin`, `/confirm`, `/regenerate`, `/disable`: the account password (`password_jwe`) is checked on every call. Changing or turning off needs a current code or a recovery code.
 * Admin: `GET` and `DELETE /api/admin/users/{ident}/mfa` (view, and turn off for someone who lost their authenticator).
@@ -370,4 +370,4 @@ Every person can turn on an authenticator app (TOTP) for their own account, loca
 
 A web component, `examples/embedded-login/quelldap-login.js`, shows the branded sign-in form inside your own page. It calls `POST /api/embed/login` and `POST /api/embed/login/step-up` from the browser. Both accept only the origins registered for the app (Client apps, Edit, Sign-in). See `examples/embedded-login/README.md`.
 
-Your own form is supported too: your page draws it and calls the same endpoints, with the headless helper `examples/custom-login/quelldap-auth.js`. The password still goes only to QuellDAP. The app's embedding origins are the one registry for the app: its OIDC/SSO Return URLs, return URLs and Return URL must each sit on one of them, and the API refuses any other. There is no server-side password route that takes an app secret.
+Your own form is supported too: your page draws it and calls the same endpoints, with the headless helper `examples/custom-login/quelldap-auth.js`. The password still goes only to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. The app's embedding origins are the one registry for the app: its OIDC/SSO Return URLs, return URLs and Return URL must each sit on one of them, and the API refuses any other. There is no server-side password route that takes an app secret.

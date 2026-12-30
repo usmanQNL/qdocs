@@ -1,6 +1,6 @@
-# QuellDAP MCP server
+# <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> MCP server
 
-Lets an AI agent (Claude Code, Claude Desktop, any MCP client) set up an app on a live QuellDAP
+Lets an AI agent (Claude Code, Claude Desktop, any MCP client) set up an app on a live <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>
 instance: register the app, write its credentials into the project's `.env`, create access sets
 and local groups, and look up users, groups, departments and the org chart.
 
@@ -33,7 +33,7 @@ Settings (environment):
 
 | Name | Meaning |
 |---|---|
-| `QUELLDAP_URL` | The QuellDAP API address. Also written to the app's `.env` as `QUELLDAP_URL`. |
+| `QUELLDAP_URL` | The <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> API address. Also written to the app's `.env` as `QUELLDAP_URL`. |
 | `QUELLDAP_SETUP_TOKEN` | A setup token (`qdm_...`). |
 | `QUELLDAP_VERIFY_TLS` | `true` (default), `false`, or the path of a CA bundle for a private CA. |
 

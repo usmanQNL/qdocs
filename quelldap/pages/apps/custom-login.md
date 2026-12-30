@@ -4,9 +4,9 @@ Use this when you want to draw the whole sign-in form yourself, with your own HT
 
 ## How it stays safe
 
-- Your page is served from an origin that you registered for the app (Client apps, Edit, Sign-in). QuellDAP refuses every other origin.
-- The page calls QuellDAP's JSON endpoints straight from the browser. The username and password go to QuellDAP over HTTPS, and your app server never receives them.
-- QuellDAP returns a sealed token, which your server opens with the app's login key, as in `examples/login-form`. A token lapses after about 10 seconds, so send it on at once.
+- Your page is served from an origin that you registered for the app (Client apps, Edit, Sign-in). <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> refuses every other origin.
+- The page calls <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s JSON endpoints straight from the browser. The username and password go to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> over HTTPS, and your app server never receives them.
+- <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> returns a sealed token, which your server opens with the app's login key, as in `examples/login-form`. A token lapses after about 10 seconds, so send it on at once.
 - No app secret is used in the browser. There is no server-side password route. Do not add one to your app.
 
 ## Files
@@ -16,11 +16,11 @@ Use this when you want to draw the whole sign-in form yourself, with your own HT
 
 ## Steps
 
-1. In QuellDAP, turn on the hosted login form for the app, set its Return URL on the same origin as your page, and register that origin as an embedding origin.
+1. In <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, turn on the hosted login form for the app, set its Return URL on the same origin as your page, and register that origin as an embedding origin.
 2. Copy `quelldap-auth.js` next to your page. Set `QUELLDAP` and `QUELLDAP_CLIENT_ID` in your page.
 3. Create a random `state` for each sign-in, store it, and send it with each request. Compare it again when the token comes back.
 4. Call `signIn`. Two-step verification is always required, so the result is `mfa_required`: ask for the code and call `stepUp` with the `ticket`, then send the `token` to your server. A person with no authenticator yet gets the error `mfa_setup_required`; show them `setupUrl`.
-5. Show the links QuellDAP gives you (`auth.links(state)`: `setupUrl`, `resetUrl`, `changePasswordUrl`). Do not hard-code them. The reset link opens the QuellDAP page that asks for the code from the authenticator. Local accounts then set a new password; AD accounts go to the password reset address the admin set for their source.
+5. Show the links <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> gives you (`auth.links(state)`: `setupUrl`, `resetUrl`, `changePasswordUrl`). Do not hard-code them. The reset link opens the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> page that asks for the code from the authenticator. Local accounts then set a new password; AD accounts go to the password reset address the admin set for their source.
 5. Show the error message from `QuelldapAuthError` as it is. It never says whether an account exists.
 
 ## Endpoints used
@@ -35,11 +35,11 @@ Use this when you want to draw the whole sign-in form yourself, with your own HT
 
 Every call needs an `Origin` header for a registered origin. Requests from any other origin are refused.
 
-Run the sample: copy `.env.example` to `.env`, fill it in, then `pip install -r requirements.txt` and `python server.py`. It serves the page on http://localhost:7010/ and opens the token QuellDAP returns. Register `http://localhost:7010` as an embedding origin for the app, with the Return URL `http://localhost:7010/auth/callback`. The page posts to `/api/sign-in` on this server, so the Return URL is only used by the stock forms.
+Run the sample: copy `.env.example` to `.env`, fill it in, then `pip install -r requirements.txt` and `python server.py`. It serves the page on http://localhost:7010/ and opens the token <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> returns. Register `http://localhost:7010` as an embedding origin for the app, with the Return URL `http://localhost:7010/auth/callback`. The page posts to `/api/sign-in` on this server, so the Return URL is only used by the stock forms.
 
 ## Register app form (Admin UI, Client Apps > Register an app)
 
-The custom sample is a page that collects the password itself and calls QuellDAP's JSON endpoints.
+The custom sample is a page that collects the password itself and calls <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s JSON endpoints.
 
 | Field | Value |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 ## Setup tokens {#setup-tokens}
 - **Route:** `/setup-tokens`
-- **Purpose:** Limited, expiring keys for setup tools such as the QuellDAP MCP server. A token can register and edit apps, access sets and local groups; it never deletes and never reaches admin accounts, settings or other tokens.
+- **Purpose:** Limited, expiring keys for setup tools such as the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> MCP server. A token can register and edit apps, access sets and local groups; it never deletes and never reaches admin accounts, settings or other tokens.
 - **Header:** New token (full-access admins only).
 - **Table:** Name (with last 4 characters), Access (Read only / Set up apps), State (active, expired, revoked), Expires, Last used, Created by, Revoke (outline button, confirmation).
 - **New token** (`setup-token-add`): Name, Access, Days until it expires (1 to 90). The token is shown once (`setup-token-key`).
@@ -34,7 +34,7 @@
 
 ## Admin key {#admin-key}
 - **Opened from:** Add admin or Reset key. Dialog.
-- **Content:** the new key, shown once, with a Copy button. QuellDAP keeps only a hash.
+- **Content:** the new key, shown once, with a Copy button. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> keeps only a hash.
 
 ## Two-step verification, own account {#self-mfa}
 - **Where:** Your account page (`account`), card "Two-step verification". Used for password reset yourself: it is not asked at sign-in to apps.

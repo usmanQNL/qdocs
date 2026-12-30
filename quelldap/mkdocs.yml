@@ -17,6 +17,8 @@ theme:
       toggle: {icon: material/brightness-4, name: Switch to light mode}
   features: [navigation.tabs, navigation.top, navigation.footer, content.code.copy, search.suggest, search.highlight]
   font: false
+extra_css:
+  - assets/name.css
 markdown_extensions:
   - admonition
   - attr_list

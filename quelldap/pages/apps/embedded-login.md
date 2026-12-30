@@ -1,11 +1,11 @@
 # Embedded sign-in form
 
-`quelldap-login.js` defines `<quelldap-login>`, a sign-in form you can drop into your own page. It draws QuellDAP's branded form (the app's logo and intro, and the shared accent colour and CSS), and sends the username and password to QuellDAP only.
+`quelldap-login.js` defines `<quelldap-login>`, a sign-in form you can drop into your own page. It draws <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s branded form (the app's logo and intro, and the shared accent colour and CSS), and sends the username and password to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> only.
 
 ## Set it up
 
-1. In QuellDAP, open Client apps, Edit, Sign-in, add your page's origin and turn on the login form. Set the logo and intro on the General tab, and the shared colour and CSS with the QuellDAP sign-in page button.
-2. Add the origin of your page (for example `https://portal.example.com`) as an embedding origin for the app. QuellDAP refuses every other origin. The app's return URLs and Return URL must sit on one of these origins too.
+1. In <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, open Client apps, Edit, Sign-in, add your page's origin and turn on the login form. Set the logo and intro on the General tab, and the shared colour and CSS with the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page button.
+2. Add the origin of your page (for example `https://portal.example.com`) as an embedding origin for the app. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> refuses every other origin. The app's return URLs and Return URL must sit on one of these origins too.
 3. Copy `quelldap-login.js` into your site. Add `<quelldap-login src="https://auth.example.com" app-id="qdl_..." state="...">`.
 4. Listen for `quelldap-token`. Send the token to your server straight away, and open it there with the app's login key, as in `examples/login-form`. Check the `state` you made and stored.
 
@@ -15,14 +15,14 @@ Serve this folder on port 7000 (for example `python -m http.server 7000`), then 
 
 ## What happens
 
-- The password goes from the browser to QuellDAP over HTTPS. Your page never receives it.
-- If the app uses the strict second-factor policy, the element asks for the code next (`mfa_required`). Users who have no authenticator yet get `mfa_setup_required`; they must set one up on the hosted sign-in page first. A local account that must change its password (a temporary or expired one) gets HTTP 409 with `error: "password_change_required"` and `changePasswordUrl`, the QuellDAP change-password page. Send the person there (in a new tab or a window), then sign in again once the password is set.
+- The password goes from the browser to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> over HTTPS. Your page never receives it.
+- If the app uses the strict second-factor policy, the element asks for the code next (`mfa_required`). Users who have no authenticator yet get `mfa_setup_required`; they must set one up on the hosted sign-in page first. A local account that must change its password (a temporary or expired one) gets HTTP 409 with `error: "password_change_required"` and `changePasswordUrl`, the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> change-password page. Send the person there (in a new tab or a window), then sign in again once the password is set.
 - The token is the same sealed token as the hosted form. It lapses after 10 seconds, so send it on at once.
-- Cookies are not used. The embedded form does not share a QuellDAP session with other apps.
+- Cookies are not used. The embedded form does not share a <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> session with other apps.
 
 ## Your own form
 
-If you want to draw the whole form yourself, use `examples/custom-login`. It calls the same endpoints through the headless helper `quelldap-auth.js`, from your own page on a registered origin. The password still goes only from the browser to QuellDAP.
+If you want to draw the whole form yourself, use `examples/custom-login`. It calls the same endpoints through the headless helper `quelldap-auth.js`, from your own page on a registered origin. The password still goes only from the browser to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>.
 
 ## Endpoints (for other clients)
 
@@ -37,7 +37,7 @@ Every call needs an `Origin` header that the app registered. Requests without on
 
 ## Register app form (Admin UI, Client Apps > Register an app)
 
-The embedded sample is a page on your own origin that shows QuellDAP's form with `<quelldap-login>`. Set these values:
+The embedded sample is a page on your own origin that shows <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s form with `<quelldap-login>`. Set these values:
 
 | Field | Value |
 | --- | --- |

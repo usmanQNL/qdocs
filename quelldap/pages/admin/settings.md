@@ -13,7 +13,7 @@
   |---|---|---|
   | Log level | Yes (select) | Verbosity from the server's list of levels. Applies at once. |
   | Log file | No | Path of the log file and the number of backups kept. The full log goes to this file and a `-errors` file beside it. "Not written to a file" when none. |
-  | Check GitHub for new releases | Yes (switch) | Lets QuellDAP check for a new release, at most every 12 hours. Turn off on offline installs. |
+  | Check GitHub for new releases | Yes (switch) | Lets <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> check for a new release, at most every 12 hours. Turn off on offline installs. |
   | Release repository | No (read-only text) | Public repository the update check reads releases from. Hard-coded in the server (`RELEASES_REPO`), not a setting. |
   | Save | Action | Stores level and update check. |
 
@@ -30,7 +30,7 @@
   |---|---|---|
   | Public address | Yes | Address of this server, used as the OpenID Connect issuer. Empty: the address the request came in on. Must start with http(s):// and have no path. |
   | Browser origins (CORS) | Yes; restart | Origins allowed to call the API, comma separated. The development origins (localhost:5173, 127.0.0.1:5173) are always allowed and listed under the field. |
-  | HTTP redirect port | Yes; restart | Plain-HTTP port that only redirects browsers to HTTPS. 0 turns it off. It must differ from the HTTPS port; if another program holds it, QuellDAP starts without the redirect. |
+  | HTTP redirect port | Yes; restart | Plain-HTTP port that only redirects browsers to HTTPS. 0 turns it off. It must differ from the HTTPS port; if another program holds it, <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> starts without the redirect. |
   | HSTS max-age | Yes | Seconds browsers remember HTTPS. 0 sends no header. Up to two years. |
   | Trusted proxies | Yes | IPs or CIDR ranges of reverse proxies whose forwarded headers are believed. |
   | Client certificate header | Yes | Header a trusted proxy puts the client certificate in. Letters, digits and hyphens. |
@@ -42,12 +42,12 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
 - **Test connection** checks the address, creates the database if it is missing (when the account may), and writes and deletes a test row. It changes nothing.
 - **Save database** stays disabled until the test passes for the values shown. Changing a value needs a new test.
 - Save asks whether to copy the current data. **Copy data and switch** copies every table into the new database, which must be empty. **Start empty** begins with a new database.
-- The switch writes `QUELLDAP_DATABASE_URL` to `.env` and restarts QuellDAP. A full-screen overlay (`settings-database-switching`) stays up until QuellDAP answers again, then asks you to sign in.
+- The switch writes `QUELLDAP_DATABASE_URL` to `.env` and restarts <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. A full-screen overlay (`settings-database-switching`) stays up until <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> answers again, then asks you to sign in.
 - The old database is not changed. Switching back is the same steps in reverse.
 - Non-SQLite types need the Ultra license (`database-backends`).
 
 ## HTTPS certificate {#settings-https-certificate}
-- **Where:** `settings`. Saved with Generate or Upload and check. An expired or not yet valid upload is refused. A saved certificate applies at the next start of QuellDAP; the page shows "Restart QuellDAP to use the saved certificate" until then.
+- **Where:** `settings`. Saved with Generate or Upload and check. An expired or not yet valid upload is refused. A saved certificate applies at the next start of <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>; the page shows "Restart <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> to use the saved certificate" until then.
   | Field | Editable | Meaning |
   |---|---|---|
   | In use (read-only status) | No | Subject, expiry and SHA-256 of the certificate the server uses, and whether it was saved here or comes from `.env`. |
@@ -60,7 +60,7 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
   | Upload and check | Action | Checks that the key opens, belongs to the certificate, and that the server can load the pair; then saves it. |
 
 ## Client certificates {#settings-client-certs}
-- **Where:** `settings`. Saved with its own Save client certificate settings button. The CA file applies after a restart. A file that is not a certificate is refused. If it later goes missing or breaks, QuellDAP starts without client certificates, and apps that must present one are refused until it is fixed.
+- **Where:** `settings`. Saved with its own Save client certificate settings button. The CA file applies after a restart. A file that is not a certificate is refused. If it later goes missing or breaks, <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> starts without client certificates, and apps that must present one are refused until it is fixed.
   | Field | Editable | Meaning |
   |---|---|---|
   | CA certificate file | Yes; restart | Full path to the CA that issues app certificates. The file must exist on the server. Empty turns the feature off. |
@@ -153,12 +153,12 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
 ## Password checks {#settings-password-checks}
   | Field | Editable | Meaning |
   |---|---|---|
-  | Refuse plain passwords | Yes (switch) | Only accepts passwords encrypted to QuellDAP's public key (`password_jwe`). Turn off only while an old app is updated. |
+  | Refuse plain passwords | Yes (switch) | Only accepts passwords encrypted to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s public key (`password_jwe`). Turn off only while an old app is updated. |
   | Replace the encryption key every (days, 1 to 365) | Yes | Password encryption key rotates on this schedule; the previous key works for one more period. |
-  | Keep stored AD passwords for (hours, 1 to 720) | Yes | How long a password QuellDAP kept from an AD sign-in can sign a person in without AD. After this it counts as expired, and sign-in goes to AD. |
+  | Keep stored AD passwords for (hours, 1 to 720) | Yes | How long a password <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> kept from an AD sign-in can sign a person in without AD. After this it counts as expired, and sign-in goes to AD. |
 
 ## LDAP directory {#settings-ldap-directory}
-- **Where:** `settings`. QuellDAP's read-only LDAP server for apps that expect Active Directory. Apps bind with a client app that has the `ldap` scope. People bind with their own password; AD accounts are checked live against AD.
+- **Where:** `settings`. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s read-only LDAP server for apps that expect Active Directory. Apps bind with a client app that has the `ldap` scope. People bind with their own password; AD accounts are checked live against AD.
   | Item | Editable | Meaning |
   |---|---|---|
   | Listener status (read-only) | No | On or Off, ports, base DN, local groups container, and app bind DN pattern `CN=<client ID>,OU=Apps,…`. |
@@ -166,7 +166,7 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
   | People can search the directory (switch) | Yes; needs the bind switch on and `ldap-listener` | As in AD. Off: someone bound as themselves sees only their own entry. |
 
 ## Local users and groups {#settings-local-users}
-- **Where:** `settings`. Accounts created in QuellDAP. Over LDAP they look exactly like AD accounts.
+- **Where:** `settings`. Accounts created in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. Over LDAP they look exactly like AD accounts.
   | Field | Editable | Meaning |
   |---|---|---|
   | Users go in | Yes (text, placeholder shows the default CN=Users container) | Container DN for new local users. Empty uses the default, as in AD. |
@@ -203,7 +203,7 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
 ## More settings cards
 
 ### Database switching {#settings-database-switching}
-Shown while QuellDAP saves a new database choice and restarts. Wait for the page to come back.
+Shown while <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> saves a new database choice and restarts. Wait for the page to come back.
 Before saving, **Test connection** checks the new database. Saving can copy every table into the new, empty
 database. The old database is not changed. Databases other than SQLite need the `database-backends` licence feature.
 
@@ -236,7 +236,7 @@ The card under the security summary. It shows the licence and whether a newer re
 ### Licence file {#settings-license}
 **Upload license** installs a new licence file, with no restart. Earlier licences are kept, and **Restore** brings one back. There is no Restore button for a licence that has expired or been revoked.
 
-If a licence is revoked, paid features turn off at once, and seven days later your users can no longer sign in to your apps. A banner on every Admin UI page shows the date. The Admin UI stays open so you can upload a new licence. Being offline, seat limits and expiry never stop sign-ins. For severe misuse the licence holder can revoke immediately, and sign-ins then stop at the next check with no seven days. QuellDAP also tells the licensing server when a licence file is refused because its signature does not match: the licence ID, the reason and the time, never the file.
+If a licence is revoked, paid features turn off at once, and seven days later your users can no longer sign in to your apps. A banner on every Admin UI page shows the date. The Admin UI stays open so you can upload a new licence. Being offline, seat limits and expiry never stop sign-ins. For severe misuse the licence holder can revoke immediately, and sign-ins then stop at the next check with no seven days. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> also tells the licensing server when a licence file is refused because its signature does not match: the licence ID, the reason and the time, never the file.
 
 ### Prepare an update {#settings-update}
 On an installed copy, **Prepare update** downloads the new release, checks it and writes a database backup before anything is replaced.

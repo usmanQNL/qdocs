@@ -1,7 +1,7 @@
 # Connect your apps
 
 Register each app under **Client apps** in the Admin UI. It gets a client ID (`qdl_...`) and a client secret
-(`qds_...`, shown once). Then pick how the app uses QuellDAP.
+(`qds_...`, shown once). Then pick how the app uses <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>.
 
 | You want | Use |
 | --- | --- |

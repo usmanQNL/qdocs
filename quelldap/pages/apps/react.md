@@ -1,6 +1,6 @@
 # @pigeonholes/quelldap
 
-Typed React components that sign users in through [QuellDAP](https://docs.pigeonholes.dev/quelldap/), plus
+Typed React components that sign users in through [<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>](https://docs.pigeonholes.dev/quelldap/), plus
 client calls to search people and departments and read the org chart. The components are unstyled: you bring
 the look. The package ships ESM with TypeScript types.
 
@@ -8,13 +8,13 @@ the look. The package ships ESM with TypeScript types.
 - `@pigeonholes/quelldap/client`: `searchPeople`, `listDepartments`, `fetchOrgChart` and `useOrgChart`.
 
 Your app has two halves. The React side (this package) runs in the browser. A small server (your own, or the
-example routes in `examples/loggedin-user/`) holds the QuellDAP client secret and makes the directory calls with
+example routes in `examples/loggedin-user/`) holds the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> client secret and makes the directory calls with
 its own token. The browser never sees the secret or the token.
 
 ## Contents
 
 1. [Install](#install)
-2. [Set up the client app in QuellDAP](#set-up-the-client-app-in-quelldap)
+2. [Set up the client app in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>](#set-up-the-client-app-in-quelldap)
 3. [Routes your server needs](#routes-your-server-needs)
 4. [Sign-in and reading the user](#sign-in-and-reading-the-user)
 5. [The navbar](#the-navbar)
@@ -36,9 +36,9 @@ npm install @pigeonholes/quelldap
 
 Peer dependencies: React 18.3 or 19. Node 20 or newer to build. Copying `src/` into your codebase also works.
 
-## Set up the client app in QuellDAP
+## Set up the client app in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>
 
-In the QuellDAP Admin UI, open **Client Apps** and register the app:
+In the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> Admin UI, open **Client Apps** and register the app:
 
 | Setting | Value for a local sample on port 5010 |
 | --- | --- |
@@ -55,7 +55,7 @@ Copy the client ID (`qdl_...`) and the client secret into your server's environm
 
 | Variable | What it is |
 | --- | --- |
-| `QUELLDAP_URL` | Where QuellDAP runs, e.g. `https://auth.example.com` |
+| `QUELLDAP_URL` | Where <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> runs, e.g. `https://auth.example.com` |
 | `QUELLDAP_CLIENT_ID` | The client ID, `qdl_...` |
 | `QUELLDAP_CLIENT_SECRET` | The client secret. Server only, never in the browser bundle |
 | `QUELLDAP_LOGIN_KEY` | Only for the embedded login form (`loginStrategy="none"`). Leave it out otherwise |
@@ -72,8 +72,8 @@ The React side calls these paths on your app's server (`authBase`, default `/aut
 
 | Route | Used by | What it returns |
 | --- | --- | --- |
-| `GET /auth/login` | `signIn()` | Redirects to QuellDAP's hosted sign-in |
-| `GET /auth/callback` | QuellDAP, after sign-in | Finishes sign-in and sends the person back |
+| `GET /auth/login` | `signIn()` | Redirects to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s hosted sign-in |
+| `GET /auth/callback` | <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, after sign-in | Finishes sign-in and sends the person back |
 | `GET /auth/me` | provider, on load | `{ user, permissions }` for the signed-in person, or `{ user: null }` |
 | `GET /auth/apps` | navbar | The app tiles the person can open |
 | `GET /auth/apps/account` | navbar | Profile and password links, photo flag |
@@ -82,7 +82,7 @@ The React side calls these paths on your app's server (`authBase`, default `/aut
 | `GET /auth/directory/departments?q=` | `listDepartments` | `{ items }` |
 | `GET /auth/org-chart?depth=&start=` | `fetchOrgChart`, `useOrgChart` | The org chart (see below) |
 
-Your server implements each route by calling QuellDAP with its client-credentials token. The copy in
+Your server implements each route by calling <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> with its client-credentials token. The copy in
 `quelldap.fastapi` in the Python package (and the Node version in `examples/loggedin-user/nodejs/`)
 does this for you. The Python package `quelldap` provides the helpers it uses.
 
@@ -112,11 +112,11 @@ function Dashboard() {
 **`QuellDAPProvider`** props: `authBase` (default `"/auth"`, your server's routes), `quelldapUrl` and `clientId`
 (needed for the embedded form and for sign-out of every app), `navigate` (replaces `window.location.assign`, for
 a router or tests), `locale` (see [Languages](#languages)), and `windowsSignIn` (default off: once per tab, a
-signed-out person is sent to `/auth/silent?windows=auto`. It does nothing until QuellDAP has its optional Kerberos module
+signed-out person is sent to `/auth/silent?windows=auto`. It does nothing until <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> has its optional Kerberos module
 and your server passes `windows=auto` on to the authorize request; otherwise the person just stays signed out).
 
 **`LoggedInUser`** props:
-- `loginStrategy`: `"sso"` (default) shows a Sign in button that goes to QuellDAP's hosted page. `"none"` shows the
+- `loginStrategy`: `"sso"` (default) shows a Sign in button that goes to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s hosted page. `"none"` shows the
   built-in `LoginForm`.
 - `loginForm`: a node that replaces the signed-out view.
 - `loading`: a node or a function, shown while the session is checked.
@@ -159,14 +159,14 @@ import { Navbar } from "@pigeonholes/quelldap";
 | `appSwitcher` | Replaces the tiles. Gets `{ apps }`. |
 | `profile` | Replaces the name shown next to the avatar. Gets `{ user, groups }`. |
 | `settings` | Replaces the Settings link. |
-| `settingsHref` | The person's own account page on QuellDAP. Used when `settings` is not given. |
+| `settingsHref` | The person's own account page on <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. Used when `settings` is not given. |
 | `about` | Replaces the About text. Gets `{ version }`. |
 | `quelldapVersion` | Shown by the default About text. |
 | `signInLabel`, `signOutLabel` | Button labels. |
 | `className` | Class on the `<nav>`. |
 
 The account menu (round avatar) has the name, **Profile**, **Password reset** and **Sign out**. Local users' profile
-and password pages open on QuellDAP and send the person back to the page they were on. Remote users get their
+and password pages open on <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> and send the person back to the page they were on. Remote users get their
 source's links; an empty link is shown disabled.
 
 **Theming.** The navbar has no look of its own. Style it with `className` and these hooks:
@@ -182,7 +182,7 @@ source's links; an empty link is shown disabled.
 | `data-quelldap-about` | About text |
 
 Tile and avatar sizes are set inline (36 px). To change them, override with `!important`, or replace the
-tiles with `appSwitcher`. Tiles show the app's logo, or the QuellDAP mark when it has none.
+tiles with `appSwitcher`. Tiles show the app's logo, or the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> mark when it has none.
 
 ## Guards: groups and permissions
 
@@ -205,7 +205,7 @@ matters.
 
 ## Embedded login form
 
-With `loginStrategy="none"`, `LoggedInUser` shows a form that posts the password straight to QuellDAP, handles the
+With `loginStrategy="none"`, `LoggedInUser` shows a form that posts the password straight to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, handles the
 second factor, and gives the sealed token to your server's `/login-token`. It asks your server's `/login-state` for a new state before each sign-in. Use `LoginForm` for your own layout:
 
 ```jsx
@@ -241,12 +241,12 @@ import { LogoutButton } from "@pigeonholes/quelldap";
 <LogoutButton redirectTo="/">Sign out</LogoutButton>
 ```
 
-Sign-out ends the shared QuellDAP session, so every app the person signed into signs out too. Pass
+Sign-out ends the shared <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> session, so every app the person signed into signs out too. Pass
 `everywhere: false` (in `signOut`) to sign out of this app only.
 
 ## Search people and departments
 
-Import from `@pigeonholes/quelldap/client`. The calls go to your app's server, not to QuellDAP.
+Import from `@pigeonholes/quelldap/client`. The calls go to your app's server, not to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>.
 
 ```js
 import { searchPeople, listDepartments } from "@pigeonholes/quelldap/client";
@@ -259,7 +259,7 @@ const depts = await listDepartments("/auth", "fin");
 ```
 
 `searchPeople` matches name, sign-in name, email, title, department and manager. `department` narrows the
-results. Results come back as QuellDAP's user summaries, the same shape `/auth/directory/users` returns.
+results. Results come back as <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s user summaries, the same shape `/auth/directory/users` returns.
 `listDepartments` lists departments of enabled users, with how many users each has. `q` searches the names.
 
 ## The org chart
@@ -317,7 +317,7 @@ Every failing call throws a `QuellDAPError` with `code`, `status` and `message`.
 | --- | --- | --- |
 | `not_signed_in` | 401 | The session ended. Call `signIn()`. |
 | `not_found` | 404 | For `fetchOrgChart`, the person is not in the chart, so you get `null`. For other calls, the thing does not exist. |
-| `directory_unavailable` | 502 | QuellDAP is down, or the app lacks the scope. Check the scope in the Admin UI. |
+| `directory_unavailable` | 502 | <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> is down, or the app lacks the scope. Check the scope in the Admin UI. |
 | `network` | 0 | The app's server could not be reached. Retry later. |
 
 `useOrgChart` does not retry. Call `refresh()` from a button to try again.
@@ -330,7 +330,7 @@ Every failing call throws a `QuellDAPError` with `code`, `status` and `message`.
   Arabic catalog. Other languages fall back to English.
 - Arabic and other right-to-left languages set `dir="rtl"` and `lang` on each component's root.
 - Pass `labels` (for `LoginForm`) or `signInLabel` and `signOutLabel` (for `Navbar`) to override any text.
-- `LoginForm` takes a `switcher` slot, rendered above the form. A language switcher there should link to QuellDAP's
+- `LoginForm` takes a `switcher` slot, rendered above the form. A language switcher there should link to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s
   `/api/language/switch` or reload the page without a `lang` parameter.
 - The sign-in page and the my apps list follow the person's own language (their profile, then their cookie, then the
   browser). The `locale` prop does not change them.

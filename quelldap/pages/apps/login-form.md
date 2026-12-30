@@ -1,22 +1,22 @@
 # Hosted login form: samples
 
-A client app that cannot speak OIDC or SAML can still sign users in through QuellDAP's
+A client app that cannot speak OIDC or SAML can still sign users in through <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s
 login form. This is a Business tier feature (the `sso` license feature).
 
-> **Shared sign-in and second factor:** a login-form app can turn on the central QuellDAP session and a
-> per-app MFA policy in the Admin UI, the same as OIDC apps. A second-factor step appears on QuellDAP's
+> **Shared sign-in and second factor:** a login-form app can turn on the central <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> session and a
+> per-app MFA policy in the Admin UI, the same as OIDC apps. A second-factor step appears on <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s
 > page, and the token gets `"amr"` (`["pwd"]` or `["pwd","otp"]`). Sign-out notices are OIDC-only for now.
 
 ## How it works
 
-1. An admin registers the app in QuellDAP, sets its **Return URL** (the exact URL that
+1. An admin registers the app in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, sets its **Return URL** (the exact URL that
    will receive the token), and optionally limits which directory sources its users may sign
-   in through. The first time the form is turned on, QuellDAP shows the app's **login key** once.
+   in through. The first time the form is turned on, <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> shows the app's **login key** once.
 2. The app sends the person to `https://<quelldap>/login-form?app_id=<client ID>&state=<state>`.
    The `state` is a random value of 32 bytes (at least 16 characters) that the app keeps in the
    user's session.
 3. The person signs in with their normal username and password.
-4. QuellDAP seals the person's record for this app into a token and returns an auto-submitting
+4. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> seals the person's record for this app into a token and returns an auto-submitting
    POST form to the Return URL. The form fields are `token` and `state`.
 
    Note: this is a POST with the token, not the GET with a `code` that the OIDC samples' `/auth/callback` receives. Both use the same path name in their own examples, so do not run both in one app.
@@ -71,7 +71,7 @@ produce different tokens.
   changed, sealed with another key, or made for another app.
 * **`state`** matches the value saved in the user's session. This blocks forged logins.
 * **`aud`** equals the app's client ID.
-* **`iat`** is no more than **10 seconds** old. Keep the app's clock and QuellDAP's clock in
+* **`iat`** is no more than **10 seconds** old. Keep the app's clock and <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s clock in
   sync (NTP). Otherwise valid logins are refused.
 * **`jti`** has not been seen before. The samples remember IDs for 20 seconds. Apps that
   do not want this may skip it, but a token can then be replayed within the 10-second window.
@@ -100,10 +100,10 @@ to a directory, so AD accounts never get the link and see the admin's message in
 | `vanilla-js/` | A browser page with no framework. The browser never sees the key: `server.js` makes the state (in an HTTP-only cookie), starts the flow and opens the token. |
 
 Each sample runs against a token from the real backend (the samples were checked with a token
-sealed by QuellDAP's code, and each one refused replays and tokens for other apps).
+sealed by <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s code, and each one refused replays and tokens for other apps).
 
 The vanilla JS server sets its state cookie with `SameSite=None; Secure`, because the token comes
-back in a cross-site POST from QuellDAP. That needs HTTPS (localhost also works in current browsers).
+back in a cross-site POST from <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. That needs HTTPS (localhost also works in current browsers).
 The samples keep state in memory. In a real app, keep it in the user's session.
 
 Running a sample: each Python, Node.js and vanilla JS folder has a `.env.example`. Copy it to
@@ -124,7 +124,7 @@ cd rust && cargo run -- <app_id> <login_key> <token> <state>
 ```
 
 
-The app's redirect URL in QuellDAP must match the sample's return path exactly
+The app's redirect URL in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> must match the sample's return path exactly
 (`http://localhost:8000/auth/callback` for local tests; use `http://localhost` only for development).
 
 Ports: the Node server on 8000, Python on 8001, the vanilla JS server on 8003. The Rust example has no server; it is a verifier you call from your own app (reserved: 8002).
@@ -145,7 +145,7 @@ The Rust sample has no server. It checks one login token, which lapses after 10 
 
 ## Register app form (Admin UI, Client Apps > Register an app)
 
-The login form example is a **QuellDAP sign-in page**: QuellDAP shows its own form and posts the token to your Return URL.
+The login form example is a **<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page**: <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> shows its own form and posts the token to your Return URL.
 
 | Field | Value |
 | --- | --- |
@@ -154,7 +154,7 @@ The login form example is a **QuellDAP sign-in page**: QuellDAP shows its own fo
 | Embedding origins | leave empty |
 | Return URLs | leave empty (not OIDC) |
 | Show in navbar | off |
-| Login form | **QuellDAP sign-in page** |
+| Login form | **<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page** |
 | Return URL | Node `http://localhost:8000/auth/callback`; Python `http://localhost:8001/auth/callback`; vanilla JS `http://localhost:8003/auth/callback` |
 | Directory sources this app's users may use | all (default), or choose the sources |
 

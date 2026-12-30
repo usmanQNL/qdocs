@@ -1,19 +1,19 @@
 # Client apps
 
 ## Client apps {#client-apps}
-- **QuellDAP certificate (`client-app-issued-certificate`):** in the app's certificates dialog. Issue (or issue a new one, which replaces the old), Download bundle (one .p12 file with the app's certificate, key and the client CA, with a password shown again here), and Revoke (unpins the certificate from the app). The admin distributes the bundle; QuellDAP does not send it anywhere.
+- **<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> certificate (`client-app-issued-certificate`):** in the app's certificates dialog. Issue (or issue a new one, which replaces the old), Download bundle (one .p12 file with the app's certificate, key and the client CA, with a password shown again here), and Revoke (unpins the certificate from the app). The admin distributes the bundle; <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> does not send it anywhere.
 - **Route:** `/clients`
-- **Purpose:** Applications allowed to call QuellDAP. Each app gets a client ID and secret for its `.env`, and can be scoped, certified, and given login and attribute settings.
-- **Header:** [QuellDAP sign-in page](#sign-in-page) sets the look shared by every app. Register app opens the register dialog.
+- **Purpose:** Applications allowed to call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. Each app gets a client ID and secret for its `.env`, and can be scoped, certified, and given login and attribute settings.
+- **Header:** [<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page](#sign-in-page) sets the look shared by every app. Register app opens the register dialog.
 - **Table** (one row per app). Kept short on purpose: everything else is on the Edit form.
   | Column | Editable | Meaning |
   |---|---|---|
   | App | No | Name and optional description. |
   | Client ID | No | Public identifier the app sends. |
   | Scopes | No | What the app may call: badges such as `access`, `ldap`, `sso`. |
-  | Enabled | Yes (switch) | Turns the app on or off. A disabled app cannot call QuellDAP. |
+  | Enabled | Yes (switch) | Turns the app on or off. A disabled app cannot call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. |
   | Edit | Opens dialog | Every setting of the app, in three tabs: General, Sign-in, Permissions and API. |
-  | Delete (trash icon) | Action (confirmation) | Deletes the app. It can no longer call QuellDAP. |
+  | Delete (trash icon) | Action (confirmation) | Deletes the app. It can no longer call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. |
 
 
 ## Register an app and Edit {#client-app-register}
@@ -29,7 +29,7 @@
   | Item | Meaning |
   |---|---|
   | `.env` block | `QUELLDAP_URL`, `QUELLDAP_CLIENT_ID`, `QUELLDAP_CLIENT_SECRET`. Copy button puts it on the clipboard. |
-  | LDAP notice (LDAP apps only) | Point the app at QuellDAP on port 636 (LDAPS) as an Active Directory server. Bind DN and password are the secret. LDAP apps cannot rotate on their own, so paste the new secret in during the grace period. |
+  | LDAP notice (LDAP apps only) | Point the app at <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> on port 636 (LDAPS) as an Active Directory server. Bind DN and password are the secret. LDAP apps cannot rotate on their own, so paste the new secret in during the grace period. |
   | Rotation notice | The client library rotates the secret on schedule. Previous secrets work for the grace period. |
 - **Note:** the secret is not shown again.
 
@@ -58,8 +58,8 @@ Shows the last characters of the secret and when to rotate it. The full secret i
 ### Certificate summary {#client-app-certificate-summary}
 Whether a client certificate is required and how many are registered. Needs the Enterprise tier.
 
-### QuellDAP-issued certificate {#client-app-issued-certificate}
-QuellDAP can issue the app a certificate signed by its client CA. Download the `.p12` bundle and give it to the app.
+### <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>-issued certificate {#client-app-issued-certificate}
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> can issue the app a certificate signed by its client CA. Download the `.p12` bundle and give it to the app.
 
 ### Sites that may show the sign-in form {#client-app-section-sign-in}
 One origin per line, on the Sign-in tab. Only these pages may show the embedded form for this app.
@@ -88,8 +88,8 @@ Whether the app has a tile in the navbar, and its launch address.
 ### Daily email limit {#client-app-email-limit}
 Shown when the email scope is ticked: the most messages the app may send in a day.
 
-## QuellDAP sign-in page {#sign-in-page}
-One look for every client app, opened with the **QuellDAP sign-in page** button above the app list. Every page ends with "Powered by QuellDAP".
+## <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page {#sign-in-page}
+One look for every client app, opened with the **<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page** button above the app list. Every page ends with "Powered by <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>".
 
 ### Accent colour {#sign-in-page-accent}
 The colour of the sign-in button. Needs the `sso` feature.

@@ -2,7 +2,7 @@
 
 ## Groups {#groups}
 - **Route:** `/groups`
-- **Purpose:** Every group in one list: security groups and distribution lists synced from your directory sources (AD), and local groups made in QuellDAP. Nested membership is resolved for both. Local groups show in deep purple.
+- **Purpose:** Every group in one list: security groups and distribution lists synced from your directory sources (AD), and local groups made in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. Nested membership is resolved for both. Local groups show in deep purple.
 - **Header:** New group (button) opens `group-new`.
 - **Filters** (client-side)
   | Filter | Values | Meaning |

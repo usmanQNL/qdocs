@@ -1,6 +1,6 @@
 # LDAP for Jira, GitLab, Outlook
 
-Apps that only know how to talk to Active Directory can use QuellDAP
+Apps that only know how to talk to Active Directory can use <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>
 instead. It runs a **read-only** LDAP server next to the API:
 
 ```
@@ -49,9 +49,9 @@ Adds, modifies, deletes and renames are refused.
 password = its secret, base DN `DC=corp,DC=example,DC=com`. Jira's default user
 and group filters work as they are, nested groups included. Leave "Enable
 Incremental Synchronization" off: it relies on AD's change tracking, which
-QuellDAP doesn't expose, so Jira does a full (cheap) sync instead.
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> doesn't expose, so Jira does a full (cheap) sync instead.
 
-**Outlook** can add QuellDAP as an LDAP address book (File → Account
+**Outlook** can add <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> as an LDAP address book (File → Account
 Settings → Address Books → LDAP, port 636, SSL, a bind account) for looking
 people up. Mail, calendars and the Global Address List still come from
 Exchange / Microsoft 365, and Windows sign-in, Group Policy, Kerberos and NTLM

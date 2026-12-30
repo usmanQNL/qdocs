@@ -1,14 +1,14 @@
 # Recover on a new machine
 
-Use this when the server is lost or cannot start, and you need QuellDAP back on another machine from a backup file.
-You need the backup file (`quelldap-backup-….qdb`) and its passphrase. Use the same QuellDAP version that wrote it.
+Use this when the server is lost or cannot start, and you need <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> back on another machine from a backup file.
+You need the backup file (`quelldap-backup-….qdb`) and its passphrase. Use the same <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> version that wrote it.
 
 ## Steps
 
-1. **Install the same QuellDAP version** on the new machine. The [Check a backup file](../admin/backup.md#backup-check)
+1. **Install the same <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> version** on the new machine. The [Check a backup file](../admin/backup.md#backup-check)
    screen on the old server shows the version that wrote a file, and step 4 below shows it too.
 2. **Copy the backup file** to the new machine. Keep the passphrase separate from the file.
-3. **Stop QuellDAP** on the new machine if it is running. Open a terminal in the backend folder.
+3. **Stop <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>** on the new machine if it is running. Open a terminal in the backend folder.
 4. **Check the file** (changes nothing):
 
    ```bash
@@ -16,7 +16,7 @@ You need the backup file (`quelldap-backup-….qdb`) and its passphrase. Use the
    ```
 
    It prints what the file holds and `"canRestore": true` when it can be restored here. If it prints
-   `"canRestore": false`, read the `problems` entry: usually the QuellDAP version is different.
+   `"canRestore": false`, read the `problems` entry: usually the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> version is different.
 5. **Restore**, with the config files and certificate files too:
 
    ```bash
@@ -28,16 +28,16 @@ You need the backup file (`quelldap-backup-….qdb`) and its passphrase. Use the
    database first, which is needed on a new install. `--with-config` writes the `.env` (with the secret key), the licence
    files and the HTTPS certificate and key files into this machine's data folder, and points the settings at them. Any file
    it replaces is kept beside it as `.bak-<time>`.
-6. **Start QuellDAP** and sign in with an admin account from the backup.
+6. **Start <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>** and sign in with an admin account from the backup.
 7. **Check the licence.** A licence is tied to the machine it was first used on. If the new machine has a different host
    name or OS machine ID, the licensing server must allow the new fingerprint before paid features work again. Ask the licence
-   issuer to allow it, then restart QuellDAP.
+   issuer to allow it, then restart <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>.
 8. **Run a Full sync** on the Sources page and check that a sign-in works.
 
 ## What the file does not hold
 
 - **Your backup schedule and standby settings** are not in the file. Set them again on the Backup page of the new server.
-- **Your reverse proxy, firewall and DNS** are not part of QuellDAP. Point them at the new machine.
+- **Your reverse proxy, firewall and DNS** are not part of <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. Point them at the new machine.
 
 ## If the secret key is missing
 

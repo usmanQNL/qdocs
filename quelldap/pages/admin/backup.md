@@ -37,7 +37,7 @@ A disabled tab shows the step that turns it on.
 
 ## Restore {#backup-restore}
 - On the **Restore** tab, choose a backup file, enter its passphrase, and click **Restore this file**. Type RESTORE in the dialog to continue. A backup folder must be saved first.
-- Before anything changes, QuellDAP checks the passphrase, the version, and that the secret key opens the stored secrets.
+- Before anything changes, <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> checks the passphrase, the version, and that the secret key opens the stored secrets.
   It then saves the current data as a new file in the backup folder. If that save fails, nothing is restored.
 - The port, the HTTPS certificate settings, the runtime settings and the backup schedule of this machine are kept.
 - A file made with a different secret key is refused here. Restore that one from the command line, as described in
