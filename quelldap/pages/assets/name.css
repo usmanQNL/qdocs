@@ -1,5 +1,6 @@
 /* The product name, styled wherever it is page text: "quell" thin grey, "DAP" bold. */
-.qd-quell { font-weight: 300; color: #aaa; }
+.qd-quell { font-weight: 300; color: #777; }
+[data-md-color-scheme="slate"] .qd-quell { color: #aaa; }
 .qd-dap { font-weight: 700; color: #000; }
 [data-md-color-scheme="slate"] .qd-dap { color: #fff; }
 /* The header bar is dark in both themes, so the name there is white with a light "quell". */
