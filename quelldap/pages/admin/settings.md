@@ -234,7 +234,7 @@ Shows the licence holder, tier, expiry, licensed features and the last online ch
 The card under the security summary. It shows the licence and whether a newer release is available.
 
 ### Licence file {#settings-license}
-**Upload license** installs a new licence file, with no restart. Earlier licences are kept, and **Restore** brings one back.
+**Upload license** installs a new licence file, with no restart. Earlier licences are kept, and **Restore** brings one back. There is no Restore button for a licence that has expired or been revoked.
 
 ### Prepare an update {#settings-update}
 On an installed copy, **Prepare update** downloads the new release, checks it and writes a database backup before anything is replaced.
