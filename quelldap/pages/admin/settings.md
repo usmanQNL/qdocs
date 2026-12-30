@@ -30,7 +30,7 @@
   |---|---|---|
   | Public address | Yes | Address of this server, used as the OpenID Connect issuer. Empty: the address the request came in on. Must start with http(s):// and have no path. |
   | Browser origins (CORS) | Yes; restart | Origins allowed to call the API, comma separated. The development origins (localhost:5173, 127.0.0.1:5173) are always allowed and listed under the field. |
-  | HTTP redirect port | Yes; restart | Plain-HTTP port that only redirects browsers to HTTPS. 0 turns it off. |
+  | HTTP redirect port | Yes; restart | Plain-HTTP port that only redirects browsers to HTTPS. 0 turns it off. It must differ from the HTTPS port; if another program holds it, QuellDAP starts without the redirect. |
   | HSTS max-age | Yes | Seconds browsers remember HTTPS. 0 sends no header. Up to two years. |
   | Trusted proxies | Yes | IPs or CIDR ranges of reverse proxies whose forwarded headers are believed. |
   | Client certificate header | Yes | Header a trusted proxy puts the client certificate in. Letters, digits and hyphens. |
@@ -47,7 +47,7 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
 - Non-SQLite types need the Ultra license (`database-backends`).
 
 ## HTTPS certificate {#settings-https-certificate}
-- **Where:** `settings`. Saved with Generate or Upload and check. A saved certificate applies at the next start of QuellDAP; the page shows "Restart QuellDAP to use the saved certificate" until then.
+- **Where:** `settings`. Saved with Generate or Upload and check. An expired or not yet valid upload is refused. A saved certificate applies at the next start of QuellDAP; the page shows "Restart QuellDAP to use the saved certificate" until then.
   | Field | Editable | Meaning |
   |---|---|---|
   | In use (read-only status) | No | Subject, expiry and SHA-256 of the certificate the server uses, and whether it was saved here or comes from `.env`. |
@@ -60,7 +60,7 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
   | Upload and check | Action | Checks that the key opens, belongs to the certificate, and that the server can load the pair; then saves it. |
 
 ## Client certificates {#settings-client-certs}
-- **Where:** `settings`. Saved with its own Save client certificate settings button. The CA file applies after a restart.
+- **Where:** `settings`. Saved with its own Save client certificate settings button. The CA file applies after a restart. A file that is not a certificate is refused. If it later goes missing or breaks, QuellDAP starts without client certificates, and apps that must present one are refused until it is fixed.
   | Field | Editable | Meaning |
   |---|---|---|
   | CA certificate file | Yes; restart | Full path to the CA that issues app certificates. The file must exist on the server. Empty turns the feature off. |
@@ -222,7 +222,7 @@ Shows whether the Windows sign-in module is installed. The module is not availab
 
 ### Profile and password page style {#settings-self-pages}
 Plain CSS, up to 20,000 characters, for the Profile and Change password pages. After a change, people are sent
-back to the app they came from.
+back to the app they came from. To style the boxes, select `[data-slot="card"]`.
 
 ## About {#about}
 Open **About** in the left menu to see the version, the update status and the licence. It is read-only.
