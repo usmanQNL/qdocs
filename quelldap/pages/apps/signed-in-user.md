@@ -166,7 +166,7 @@ Tests: `cargo test` in `rust/`. The sample app is `rust/src/main.rs`, which uses
 
 ## Before you go live
 
-- Register the Return URL exactly, and the app's origin for the embedded form (Client Apps > Look / Embed).
+- Register the Return URL exactly, and the app's origin for the embedded form (Client apps, Edit, Sign-in).
 - Replace the in-memory session maps in the samples with a real session store. The Python package has one:
   `DatabaseSessionStore` (set `SESSION_DATABASE_URL` in the sample).
 - Store per-group settings by the group `id` in the user object, not by its name, which can change.

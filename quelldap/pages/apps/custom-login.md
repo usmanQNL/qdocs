@@ -4,7 +4,7 @@ Use this when you want to draw the whole sign-in form yourself, with your own HT
 
 ## How it stays safe
 
-- Your page is served from an origin that you registered for the app (Client Apps > Look > Embedding origins). QuellDAP refuses every other origin.
+- Your page is served from an origin that you registered for the app (Client apps, Edit, Sign-in). QuellDAP refuses every other origin.
 - The page calls QuellDAP's JSON endpoints straight from the browser. The username and password go to QuellDAP over HTTPS, and your app server never receives them.
 - QuellDAP returns a sealed token, which your server opens with the app's login key, as in `examples/login-form`. A token lapses after about 10 seconds, so send it on at once.
 - No app secret is used in the browser. There is no server-side password route. Do not add one to your app.
@@ -12,7 +12,7 @@ Use this when you want to draw the whole sign-in form yourself, with your own HT
 ## Files
 
 - `quelldap-auth.js`: a headless helper with no UI. It exports `createQuelldapAuth({ baseUrl, appId })` with `brand()`, `signIn({ state, username, password })` and `stepUp({ state, ticket, code })`, plus `newState()`. Errors throw `QuelldapAuthError` with a `code`, such as `invalid_credentials`, `throttled` or `invalid_code`.
-- `index.html`: a complete example form. It styles itself from the app's Look, checks the `state` it stored, handles the second factor, and sends the token to your server.
+- `index.html`: a complete example form. It styles itself from the app's sign-in page settings, checks the `state` it stored, handles the second factor, and sends the token to your server.
 
 ## Steps
 
