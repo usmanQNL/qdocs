@@ -2,7 +2,7 @@
 
 ## Directory sources {#sources}
 - **Route:** `/sources`
-- **Purpose:** Each directory QuellDAP caches (Active Directory or an LDAP server). A source lists its domain controllers in order: the first is used, the rest are failover. The Free tier allows one source.
+- **Purpose:** Each directory <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> caches (Active Directory or an LDAP server). A source lists its domain controllers in order: the first is used, the rest are failover. The Free tier allows one source.
 - **Header:** New source (button; disabled without the `remote-directory` feature, and when a second source would be added without `multi-source`). Hover shows "Connecting a remote directory needs the Business tier (remote-directory feature)." or "Your license allows one source. Multiple sources need the Enterprise tier."
 - **Table** (one row per source)
   | Column | Editable | Meaning |

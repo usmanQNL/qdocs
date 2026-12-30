@@ -17,7 +17,7 @@
   |---|---|
   | Users | Total users across sources, with hint: local users and disabled users. |
   | Groups | Total groups across sources, with hint: security, distribution lists and local groups. |
-  | Local groups | Count of groups made in QuellDAP. |
+  | Local groups | Count of groups made in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. |
   | Sources | Number of enabled sources. Hint names failing sources in red, or "All healthy". |
 - **Sources table** (one row per source; one row with a single source)
   | Column | Meaning |

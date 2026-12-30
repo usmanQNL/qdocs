@@ -27,9 +27,9 @@ py -c "import ssl; print(ssl.get_server_certificate(('dc01.corp.example.com', 63
 
 Use the CA that issued the DCs (for example your AD Certificate Services root) when you have it. A domain controller's own certificate works only while it is the one presented.
 
-## Create QuellDAP's own listener certificate
+## Create <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s own listener certificate
 
-In the Admin UI, Settings, LDAP listener: enter the host names connectors will use and click **Generate**, or upload your own certificate and key. Then **Download** the certificate and install it as trusted on each connector. Restart QuellDAP afterwards.
+In the Admin UI, Settings, LDAP listener: enter the host names connectors will use and click **Generate**, or upload your own certificate and key. Then **Download** the certificate and install it as trusted on each connector. Restart <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> afterwards.
 
 To make one yourself with Python, for example to reuse across servers:
 

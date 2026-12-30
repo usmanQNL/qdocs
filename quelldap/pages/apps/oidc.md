@@ -29,7 +29,7 @@ and reading the second factor from `amr` before a high-value action. See
 | Return URLs | `http://localhost:6100/auth/callback` (Node, port 6100) |
 | Show in navbar | off |
 | Launch URL | `http://localhost:6100/login` (used only if the navbar is on) |
-| Login form | off (sign-in uses QuellDAP's own sign-in page) |
+| Login form | off (sign-in uses <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s own sign-in page) |
 
 Copy the client ID and the secret the Admin UI shows (the secret appears once) into `.env`.
 

@@ -1,6 +1,6 @@
 # quelldap
 
-Python helpers for apps that sign users in through [QuellDAP](https://docs.pigeonholes.dev/quelldap/). One package,
+Python helpers for apps that sign users in through [<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>](https://docs.pigeonholes.dev/quelldap/). One package,
 three parts:
 
 - **Sign-in** (`LoggedInUser`): the server side of sign-in. Builds the sign-in URL, checks the return, and opens the
@@ -8,14 +8,14 @@ three parts:
 - **Navbar** (`render_navbar`): a server-rendered, unstyled navbar with the same sections and account menu as the
   `@pigeonholes/quelldap` `<Navbar>`.
 - **Client calls** (`QuellDAPClient`): search people, list departments, follow directory changes, and read the org
-  chart for the signed-in person. Each call goes to QuellDAP with the app's own token, which stays on your server.
+  chart for the signed-in person. Each call goes to <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> with the app's own token, which stays on your server.
 
 No web framework is required. The examples in `examples/loggedin-user/python` use FastAPI.
 
 ## Contents
 
 1. [Install](#install)
-2. [Set up the client app in QuellDAP](#set-up-the-client-app-in-quelldap)
+2. [Set up the client app in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>](#set-up-the-client-app-in-quelldap)
 3. [Sign-in](#sign-in)
 4. [Sessions](#sessions)
 5. [The navbar](#the-navbar)
@@ -35,9 +35,9 @@ pip install quelldap
 Python 3.11 or newer. The package installs `httpx`, `PyJWT` and `cryptography`. Extras: `quelldap[fastapi]` for the
 ready-made routes, `quelldap[database]` (SQLAlchemy 2) for stored sessions, or both: `quelldap[fastapi,database]`.
 
-## Set up the client app in QuellDAP
+## Set up the client app in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>
 
-In the QuellDAP Admin UI, open **Client Apps** and register the app:
+In the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> Admin UI, open **Client Apps** and register the app:
 
 | Setting | Value for a local sample on port 5001 |
 | --- | --- |
@@ -54,7 +54,7 @@ Put these in your environment (for example in a `.env` file you keep out of git)
 
 | Variable | What it is |
 | --- | --- |
-| `QUELLDAP_URL` | Where QuellDAP runs, e.g. `https://auth.example.com` |
+| `QUELLDAP_URL` | Where <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> runs, e.g. `https://auth.example.com` |
 | `QUELLDAP_CLIENT_ID` | The client ID, `qdl_...` |
 | `QUELLDAP_CLIENT_SECRET` | The client secret. Server only |
 | `QUELLDAP_LOGIN_KEY` | Only for the embedded login form. Leave it out otherwise |
@@ -63,7 +63,7 @@ Put these in your environment (for example in a `.env` file you keep out of git)
 and its account menu need nothing more. App tiles for your own apps and the embedded login form need
 `custom-login-form-and-navbar` (Premium and above); below that the navbar shows no tiles for them. QuellGather's
 tile needs only `quellgather-support` (Business and above). Search, departments and
-directory changes work on every tier. The org chart needs the `org-chart` feature (Premium and above). Without it the org chart call fails with a 403 from QuellDAP, and `org_chart` raises `SignInError`.
+directory changes work on every tier. The org chart needs the `org-chart` feature (Premium and above). Without it the org chart call fails with a 403 from <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, and `org_chart` raises `SignInError`.
 
 ## Sign-in
 
@@ -90,7 +90,7 @@ user = auth.finish_sign_in(code, state, pending)
 `start_sign_in` returns the URL and a `pending` object that holds the state, nonce and PKCE verifier. Keep it in
 your server session and pass it back at the callback.
 
-For the embedded login form (QuellDAP's `<quelldap-login>` element), use `open_login_token(token, state, expected_state)`.
+For the embedded login form (<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s `<quelldap-login>` element), use `open_login_token(token, state, expected_state)`.
 It checks the token's signature, age and state, and that it was not used before. It returns the same user dict.
 
 `auth.app_token()` returns the app's own token (client credentials). Your app never gives it to the browser.
@@ -100,7 +100,7 @@ It checks the token's signature, age and state, and that it was not used before.
 Never put it in a cookie the browser can read.
 
 Store your app's per-group settings by the group's `id` (`ad:<guid>` or `custom:7`). It stays the same when the group is
-renamed. It is `None` when an older QuellDAP does not send it.
+renamed. It is `None` when an older <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> does not send it.
 
 ## Sessions
 
@@ -182,7 +182,7 @@ so your app needs the `sign_out_action` route. Signed out, the navbar shows a si
 | `data-quelldap-about` | About text |
 | `data-quelldap-theme-toggle` | a theme button. The package renders it; your own script must make it work |
 
-Apps without a logo show the QuellDAP mark from `/static/quelldap-mark.svg` and `/static/quelldap-mark-dark.svg`.
+Apps without a logo show the <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> mark from `/static/quelldap-mark.svg` and `/static/quelldap-mark-dark.svg`.
 Copy both from `examples/loggedin-user/python/static/` into your app's static folder.
 
 ## Client calls
@@ -214,7 +214,7 @@ chart" for `org_chart`.
 
 ## Directory changes
 
-An app that keeps its own data about people should follow QuellDAP, so a person who leaves loses access within a minute:
+An app that keeps its own data about people should follow <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, so a person who leaves loses access within a minute:
 
 ```python
 from quelldap import CursorExpired, QuellDAPClient
@@ -236,12 +236,12 @@ def follow(client, store, cursor):
 ```
 
 Item types are `user`, `group`, `department` and `membership`. `change` is `upsert` or `delete`, and `data` holds the
-object. Fields: section 7 of QuellDAP's `docs/API.md`.
+object. Fields: section 7 of <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>'s `docs/API.md`.
 
 ## The org chart
 
-**Email.** QuellDAP can send email for your app, so your app holds no mail server keys. On Client apps tick "Send email
-through QuellDAP to people in the directory" (and, only if needed, the outside-addresses box). Needs the `app-email`
+**Email.** <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> can send email for your app, so your app holds no mail server keys. On Client apps tick "Send email
+through <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> to people in the directory" (and, only if needed, the outside-addresses box). Needs the `app-email`
 feature (Business and above).
 
 ```python
@@ -278,14 +278,14 @@ Call it only from your own server code, never from a route that lets the browser
 ## Error handling
 
 - `SignInError` is raised by `LoggedInUser` and `QuellDAPClient`. It covers a bad state or nonce, a failed token
-  exchange, and a refused scope (QuellDAP answers with a non-200 status). If QuellDAP cannot be reached at all, httpx raises its own connection error.
-- `search_people` and `list_departments` raise `SignInError` when QuellDAP refuses the call. Map it to a 502 in
+  exchange, and a refused scope (<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> answers with a non-200 status). If <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> cannot be reached at all, httpx raises its own connection error.
+- `search_people` and `list_departments` raise `SignInError` when <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> refuses the call. Map it to a 502 in
   your routes, as the example routes do.
-- `SignInError.status` is the HTTP status QuellDAP answered with, when there was one.
+- `SignInError.status` is the HTTP status <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> answered with, when there was one.
 - `changes` raises `CursorExpired` (a `SignInError`) when the cursor can no longer be used. Call it again with no cursor.
-- `org_chart` returns `None` when QuellDAP answers 404 (the person is not in the chart). Any other failure raises
+- `org_chart` returns `None` when <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> answers 404 (the person is not in the chart). Any other failure raises
   `SignInError`.
-- An unsigned-in request should get a 401 from your own routes. Do not call QuellDAP for it.
+- An unsigned-in request should get a 401 from your own routes. Do not call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> for it.
 
 ## A full minimal app
 

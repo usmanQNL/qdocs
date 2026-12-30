@@ -1,7 +1,7 @@
 # Permissions and client secrets
 
 LDAP-aware apps (Jira, GitLab, ...) use the LDAP directory
-and their own permissions. For homegrown and other web apps, QuellDAP keeps
+and their own permissions. For homegrown and other web apps, <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> keeps
 the permissions itself.
 
 Under **Permission sets**, admins create **permission sets**: a named list of values, such as

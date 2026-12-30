@@ -3,15 +3,15 @@
 ## Users {#users}
 - **Departments filter** (`users-departments`): full-width multi-select under the filter dropdowns. Type to search departments (`GET /api/departments`, each option shows its enabled user count); click one to add it as a pill, and click its × to remove it. The table shows users in any selected department.
 - **Route:** `/users`
-- **Purpose:** Every account in QuellDAP, from AD and created here. Filter, select, act in bulk, and open details.
+- **Purpose:** Every account in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, from AD and created here. Filter, select, act in bulk, and open details.
 - **Header:** New user (button) opens the new-user dialog.
 - **Filters** (all client-side, not saved)
   | Filter | Values | Meaning |
   |---|---|---|
   | Name | Free text | Matches display name or sAMAccountName. |
   | Email | Free text | Matches mail. |
-  | Status | All, Enabled, Account ended, Disabled (locally), Disabled in AD | Account ended is past its end date. Disabled (locally) is a Disable made in QuellDAP: Enable undoes it, and only that. Disabled in AD is set in AD: only a sync can re-enable it. |
-  | Stored AD password | All, Valid, Expired, Needs refresh, None | Whether QuellDAP holds an AD password for sign-in. See `user-details` for meaning. |
+  | Status | All, Enabled, Account ended, Disabled (locally), Disabled in AD | Account ended is past its end date. Disabled (locally) is a Disable made in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>: Enable undoes it, and only that. Disabled in AD is set in AD: only a sync can re-enable it. |
+  | Stored AD password | All, Valid, Expired, Needs refresh, None | Whether <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> holds an AD password for sign-in. See `user-details` for meaning. |
   | Last signed in | All, Recorded, Not recorded | Whether a sign-in has been recorded. "Not recorded" is not the same as "never signed in". |
   | External | All, External people, Not external | Vendors, clients and other outsiders: people who are or were in an external group. |
   | Source | All, From AD, Local | Where the account lives. |
@@ -25,9 +25,9 @@
   | Enable | Lets a disabled user sign in again and appear in the API and LDAP listener. |
   | Disable | Hides the user from the API and LDAP listener, blocks sign-in, removes access and group membership here. AD is not changed. |
   | Remove external mark | Apps treat the person as staff from then on. People who are still in an external group are skipped. |
-  | Remove stored password | Forgets the AD password QuellDAP kept. Next sign-in goes to AD. |
-  | Import to local | Turns an AD account into a QuellDAP account and keeps its last AD password. AD is no longer used to check sign-in. |
-  | Delete | Removes group memberships. QuellDAP accounts are deleted permanently. AD accounts leave QuellDAP and return at the next full sync if still in AD. |
+  | Remove stored password | Forgets the AD password <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> kept. Next sign-in goes to AD. |
+  | Import to local | Turns an AD account into a <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> account and keeps its last AD password. AD is no longer used to check sign-in. |
+  | Delete | Removes group memberships. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> accounts are deleted permanently. AD accounts leave <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> and return at the next full sync if still in AD. |
 
 ## User details {#user-details}
 - **Route:** opened from `users` by clicking a row (side sheet).
@@ -93,7 +93,7 @@ Every delete, and other actions that need care, ask you to confirm first.
 Shown once after you create a local user or reset a password. Copy it then. The person must change it at first sign-in if that option is on.
 
 ## Photo {#local-photo}
-Set or remove a JPEG photo (100 KB at most) for a user or local group. A photo you set for a directory user is kept in QuellDAP only.
+Set or remove a JPEG photo (100 KB at most) for a user or local group. A photo you set for a directory user is kept in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> only.
 
 ## Edit a local user {#local-user-edit}
 On the **Edit** tab of a local user: names, email, title, department, phone, mobile, last day and manager, then **Save**.

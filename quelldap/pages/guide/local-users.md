@@ -1,11 +1,11 @@
 # Local users, groups and departments
 
-QuellDAP can hold its own users, security groups and distribution lists,
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> can hold its own users, security groups and distribution lists,
 next to the ones synced from AD or with no AD at all. That lets an
 organisation that only uses AD for accounts and groups move off it.
 
 - **Indistinguishable over LDAP.** Local objects get an objectGUID, an
-  objectSid from QuellDAP' own domain SID, AD's `userAccountControl`,
+  objectSid from <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>' own domain SID, AD's `userAccountControl`,
   `groupType`, `sAMAccountType`, `pwdLastSet` and friends, and live under
   `OU=Users,OU=QuellDAP,<base DN>` by default (change it in Settings), and local groups go in
   `OU=Groups,OU=QuellDAP,<base DN>`. Apps cannot tell
@@ -38,12 +38,12 @@ organisation that only uses AD for accounts and groups move off it.
   same shape either way (`account_restricted` with "user must reset
   password", "account locked out", "password expired", "account disabled").
 - **No AD.** Add no directory source on the Sources page (or disable it), and
-  set `QUELLDAP_LDAP_BASE_DN`, for example `DC=acme,DC=org`. QuellDAP then runs
+  set `QUELLDAP_LDAP_BASE_DN`, for example `DC=acme,DC=org`. <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> then runs
   on local objects only: no syncs, and unknown names are simply wrong credentials.
 
 ### Departments
 
-QuellDAP keeps one record per department, made from the department text on users (AD and local). The record has
+<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> keeps one record per department, made from the department text on users (AD and local). The record has
 an ID that never changes, plus a description and an owner that you set on the **Departments** page. When a department is
 renamed in AD, a new record appears; use **Merge** to fold it into the old one, and apps keep everything they
 stored under the old ID. Nothing is written to AD.

@@ -8,7 +8,7 @@ title, department, email, phone and photo (or initials).
 
 - **Search** opens the managers above the person, scrolls to them and highlights the match.
 - **Download JSON** saves the whole chart as a flat list, parents before children.
-- Accounts disabled in AD or in QuellDAP are left out, and their reports move to the top.
+- Accounts disabled in AD or in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> are left out, and their reports move to the top.
 - Managers for local users are set on the user's **Edit** tab. A full sync fills managers and photos from AD.
 
 Apps can read the same chart if you give them the **Read the org chart** scope. See the

@@ -3,7 +3,7 @@
 | | What it does | When |
 |---|---|---|
 | **Incremental sync** | Pulls objects whose `uSNChanged` is above the last watermark, then lists every `objectGUID` to catch deletions | Admin clicks *Incremental sync*; optionally every N minutes or at set day-times |
-| **Full sync** | Re-reads everything under the OU paths and marks anything missing as deleted. Refreshes every account's data, keeps accounts disabled in QuellDAP, and keeps stored AD passwords that are still within their max age | Nightly (default 02:00); admin on demand |
+| **Full sync** | Re-reads everything under the OU paths and marks anything missing as deleted. Refreshes every account's data, keeps accounts disabled in <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>, and keeps stored AD passwords that are still within their max age | Nightly (default 02:00); admin on demand |
 | **Full sync and clear passwords** | A full sync that also expires every stored AD password of the source, so each user's next sign-in checks AD. Needs the AD password verifier feature; asks for confirmation | Admin on demand (Dashboard or Sources) |
 
 Details worth knowing:

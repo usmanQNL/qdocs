@@ -24,7 +24,7 @@
 
 ## Change password, public {#change-password}
 - **Route:** `/change-password` (public, no sign-in)
-- **Purpose:** People with a QuellDAP account set a new password: first sign-in, after an admin reset, or when it has expired.
+- **Purpose:** People with a <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> account set a new password: first sign-in, after an admin reset, or when it has expired.
 - **Fields**
   | Field | Editable | What it means |
   |---|---|---|
@@ -36,25 +36,25 @@
 - **Links:** "See your account and groups" goes to `account`.
 
 ## Your account, public {#account}
-- **Signed-in sessions card (`account-sessions`):** lists the person's shared QuellDAP sign-in sessions (signed in, last active, expires), marks this device, and offers End per other session and Sign out everywhere. Uses the central session cookie, so it shows only the signed-in person's sessions. Read-only fields: signed-in, last-active and expiry times. Actions: End, Sign out everywhere (both confirmed first).
+- **Signed-in sessions card (`account-sessions`):** lists the person's shared <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in sessions (signed in, last active, expires), marks this device, and offers End per other session and Sign out everywhere. Uses the central session cookie, so it shows only the signed-in person's sessions. Read-only fields: signed-in, last-active and expiry times. Actions: End, Sign out everywhere (both confirmed first).
 - **Route:** `/account` (public). Sign-in for this page uses the person's own password; no session is kept.
-- **Purpose:** A person sees their own details, groups, and password status, and changes their password (QuellDAP accounts only).
+- **Purpose:** A person sees their own details, groups, and password status, and changes their password (<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> accounts only).
 - **Sign-in form** (before the profile loads)
   | Field | Editable | What it means |
   |---|---|---|
   | Username or email | Yes | Account to show. |
   | Password | Yes | The person's current password. Checked on every request. |
-- **Details card** (read-only): Name, Username, Email, Department, Title. Badge shows "QuellDAP account" or "Active Directory account".
-- **First-login notice** (QuellDAP accounts, MFA not yet set up): red alert telling the person to set up an authenticator app now, because Forgot password needs one. Button "Set up authenticator" opens the setup ticket page; "Open the setup page" is a fallback link.
+- **Details card** (read-only): Name, Username, Email, Department, Title. Badge shows "<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> account" or "Active Directory account".
+- **First-login notice** (<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> accounts, MFA not yet set up): red alert telling the person to set up an authenticator app now, because Forgot password needs one. Button "Set up authenticator" opens the setup ticket page; "Open the setup page" is a fallback link.
 - **Two-step verification card** (`SelfMfaCard`): see the MFA section below.
 - **Groups card** (read-only): every group the person is in, including nested ones. Each row shows Name, "direct" or "via another group", and the source (AD or Local).
-- **Password card** (read-only status, editable for QuellDAP accounts)
+- **Password card** (read-only status, editable for <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> accounts)
   | Field | Editable | What it means |
   |---|---|---|
   | Last changed | No | Date the password was last set. |
   | Expires | No | Expiry date if the policy sets one; otherwise not shown. |
   | Policy text | No | Minimum length, complexity (three of upper, lower, digit, symbol), and how many previous passwords cannot be reused. |
-  | Current password, New password, New password again | Yes | Change form. Only shown for QuellDAP accounts. AD accounts see "Change it there" instead. |
+  | Current password, New password, New password again | Yes | Change form. Only shown for <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> accounts. AD accounts see "Change it there" instead. |
 - **Buttons:** Show my account (sign-in), Change password, Done (clears the page, no session is kept).
 - **Note:** after a successful password change the old password no longer works here; the page asks for the new one.
 

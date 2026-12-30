@@ -32,7 +32,7 @@
 ## Test email {#test-email}
 - **Route:** `/email-test`
 - **Purpose:** Send one email now through the saved SMTP server. Needs the `alerts` licence feature.
-- **Fields:** To, Subject, Message, Send as (QuellDAP itself, or an app with the email permission; its permission and limit are checked).
+- **Fields:** To, Subject, Message, Send as (<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> itself, or an app with the email permission; its permission and limit are checked).
 - **Result** (`test-email-result`): accepted by the mail server, or a plain explanation and the server's answer (never the password). A test is not listed under Sent email and does not count toward a limit.
 
 ## Test sign-in {#test-sign-in}
