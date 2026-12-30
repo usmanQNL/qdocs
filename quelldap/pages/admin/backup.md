@@ -28,14 +28,6 @@ A disabled tab shows the step that turns it on.
 - A failed run shows on this page and in the activity log, and is emailed to the alert recipients set under Settings, Alerts
   (turn on Send alerts there). This works on every licence.
 
-## Schedule {#backup-schedule}
-- Turn on **Back up on this schedule**, then choose **Once a night** (at the time you set, server time) or **Every hour**.
-- Pick a folder on another machine (a network share) so a dead server does not take its backups with it.
-- Set a passphrase. It is stored encrypted so scheduled runs need no one to type it. Write it down somewhere other than the
-  backup folder. Without it, no backup can be opened.
-- A failed run shows on this page and in the activity log, and is emailed to the alert recipients set under Settings, Alerts
-  (turn on Send alerts there). This works on every licence.
-
 ## Backup files {#backup-files}
 - On the **Backup files** tab: the files in the backup folder, newest first. File names look like `quelldap-backup-20261229-023000.qdb`.
 
@@ -44,7 +36,7 @@ A disabled tab shows the step that turns it on.
   wrote it, and anything that blocks it. Nothing is changed.
 
 ## Restore {#backup-restore}
-- On the **Restore** tab, choose a backup file, enter its passphrase, and click **Restore this file**. Type RESTORE in the dialog to continue.
+- On the **Restore** tab, choose a backup file, enter its passphrase, and click **Restore this file**. Type RESTORE in the dialog to continue. A backup folder must be saved first.
 - Before anything changes, QuellDAP checks the passphrase, the version, and that the secret key opens the stored secrets.
   It then saves the current data as a new file in the backup folder. If that save fails, nothing is restored.
 - The port, the HTTPS certificate settings, the runtime settings and the backup schedule of this machine are kept.
@@ -57,6 +49,8 @@ A disabled tab shows the step that turns it on.
 
 ## Standby {#backup-standby}
 - A standby machine restores the newest backup from the main server's folder every hour.
+- The standby needs the main server's secret key. A new install has its own, so prepare it first: see
+  [Keep a second machine ready](../install/recover-new-machine.md#standby-prepare).
 - On the **Standby** tab, set the folder, the main server's passphrase, and how many hours without a new backup before you are warned.
 - **Restore the newest backup now** runs the restore at once.
 - **Take over as the active server** stops the restores and makes this machine the active server. Type TAKEOVER to confirm.
