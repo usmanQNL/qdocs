@@ -103,6 +103,7 @@ plugins:
         docs/group-details-sign-in-name.md: admin/groups.md#group-details
         docs/group-new.md: admin/groups.md#group-new
         docs/groups.md: admin/groups.md#groups
+        docs/teams.md: admin/teams.md#teams
         docs/hosted-login-forgot.md: admin/hosted-pages.md#hosted-login-forgot
         docs/hosted-login-message.md: admin/hosted-pages.md#hosted-login-message
         docs/hosted-login-new-password.md: admin/hosted-pages.md#hosted-login-new-password
@@ -232,6 +233,7 @@ nav:
       - How syncing works: guide/syncing.md
       - Users: admin/users.md
       - Groups: admin/groups.md
+      - Teams: admin/teams.md
       - Local users and departments: guide/local-users.md
       - Departments screens: admin/departments.md
       - Org chart: admin/org-chart.md
@@ -251,6 +253,7 @@ nav:
       - Permissions and client secrets: guide/access-control.md
       - LDAP directory: guide/ldap-directory.md
       - Signed-in user: apps/signed-in-user.md
+      - Teams: apps/teams.md
       - React: apps/react.md
       - Python: apps/python.md
       - OpenID Connect: apps/oidc.md

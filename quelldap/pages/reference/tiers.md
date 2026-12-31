@@ -7,7 +7,7 @@ A feature your licence does not include is refused by the API as well as the Adm
 | --- | --- |
 | Free | Local users and groups, client apps, the LDAP listener |
 | Business | A remote AD or LDAP source, scheduled and advanced sync, alerts, AD password verifier, import to local, per-source settings, single sign-on, several admins with roles, QuellGather support, email for client apps |
-| Premium | Custom attributes, the org chart, the custom login form, navbar tiles for your own apps |
+| Premium | Custom attributes, the org chart, the custom login form, navbar tiles for your own apps, teams that connected apps create |
 | Enterprise | Several directory sources, PostgreSQL, MySQL and MariaDB, client certificates, encrypted passwords, Kerberos (module not yet available) |
 
 A paid licence checks in with the licensing server and needs a successful check-in at least every 30 days.
