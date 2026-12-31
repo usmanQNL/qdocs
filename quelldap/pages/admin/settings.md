@@ -44,7 +44,7 @@ Route: Settings. Choose the database type, then fill in its address. SQLite take
 - Save asks whether to copy the current data. **Copy data and switch** copies every table into the new database, which must be empty. **Start empty** begins with a new database.
 - The switch writes `QUELLDAP_DATABASE_URL` to `.env` and restarts <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. A full-screen overlay (`settings-database-switching`) stays up until <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> answers again, then asks you to sign in.
 - The old database is not changed. Switching back is the same steps in reverse.
-- Non-SQLite types need the Ultra license (`database-backends`).
+- Non-SQLite types need the Enterprise licence (`database-backends`).
 
 ## HTTPS certificate {#settings-https-certificate}
 - **Where:** `settings`. Saved with Generate or Upload and check. An expired or not yet valid upload is refused. A saved certificate applies at the next start of <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>; the page shows "Restart <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> to use the saved certificate" until then.
