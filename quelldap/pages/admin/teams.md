@@ -1,0 +1,13 @@
+# Teams
+
+## Teams {#teams}
+- **Route:** `/teams`
+- **Purpose:** Every team that connected apps created, across all apps. A team is a group a client app makes for its own use. Admins can see and change them here. Teams are kept apart from your directory groups: they never appear in LDAP, OIDC or SAML, and directory sync never reads them.
+- **Needs:** the Premium licence (`app-teams`). The page itself works with any licence; the app routes that create and change teams need Premium.
+- **Columns:** Name, App, Owner, End date, Status (active, or disabled after its end date).
+- **Owner:** type a user and save to make them the owner. Admins can do this at any time.
+- **End date:** change it, or clear it so the team never ends.
+- **Delete:** removes the team after a confirmation.
+- **Alerts:** seven days before a team's end date its owner gets an email and admins get an alert. A team whose owner's account is disabled or removed keeps working, and admins are alerted to pick a new owner.
+
+Teams are created by the app, not here. See [Teams in your app](../apps/teams.md) for what an app can do, and [Client apps](client-apps.md) for the `teams` scope.

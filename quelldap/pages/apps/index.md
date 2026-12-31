@@ -10,6 +10,7 @@ Register each app under **Client apps** in the Admin UI. It gets a client ID (`q
 | Sign-in without OIDC or SAML | [Hosted login form](login-form.md) |
 | The sign-in form inside your own page | [Embedded form](embedded-login.md) or [your own form](custom-login.md) |
 | To look up users, groups and permissions | [API guide](api-guide.md) |
+| Groups or projects your app creates for its users | [Teams](teams.md) |
 | An app that only speaks LDAP | [LDAP directory](../guide/ldap-directory.md) |
 | An AI agent to set an app up | [MCP server](mcp.md) |
 

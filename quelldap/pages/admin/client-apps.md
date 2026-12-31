@@ -20,7 +20,7 @@
 - **Opened from:** `client-apps` (Register app, or Edit on a row). One form for both, in three tabs. One Save button saves every tab.
 - **General:** name and description; the app's logo and intro text on the sign-in pages; navbar tile; secret, certificate and attributes.
 - **Sign-in:** sites that may show the sign-in form, two-step verification time, the login form, OpenID Connect and SAML 2.0.
-- **Permissions and API:** what the app may use, the API it can call, email limit, disabled users, permission sets, groups and attributes.
+- **Permissions and API:** what the app may use, the API it can call, email limit, disabled users, permission sets, groups and attributes. The `teams` scope lets the app create its own teams (Premium); see [Teams](teams.md).
 - **Button:** Register or Save. Cancel closes without saving. Rotate key, Turn off, the secret buttons and Permissions act at once.
 
 ## App credentials {#client-app-credentials}
