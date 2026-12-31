@@ -13,7 +13,7 @@
   | Scopes | No | What the app may call: badges such as `access`, `ldap`, `sso`. |
   | Enabled | Yes (switch) | Turns the app on or off. A disabled app cannot call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. |
   | Edit | Opens dialog | Every setting of the app, in three tabs: General, Sign-in, Permissions and API. |
-  | Delete (trash icon) | Action (confirmation) | Deletes the app. It can no longer call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. |
+  | Delete (trash icon) | Action (confirmation) | Deletes the app. It can no longer call <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>. The confirmation offers two choices: delete the app and keep its teams (they stay for admins to run, the default), or delete the app and its teams. |
 
 
 ## Register an app and Edit {#client-app-register}
