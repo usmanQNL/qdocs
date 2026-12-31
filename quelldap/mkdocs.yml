@@ -76,6 +76,7 @@ plugins:
         docs/client-app-credentials.md: admin/client-apps.md#client-app-credentials
         docs/client-app-edit.md: admin/client-apps.md#client-app-register
         docs/client-app-email-limit.md: admin/client-apps.md#client-app-email-limit
+        docs/client-app-team-limit.md: admin/client-apps.md#client-app-team-limit
         docs/client-app-embed-origins.md: admin/client-apps.md#client-app-section-sign-in
         docs/client-app-issued-certificate.md: admin/client-apps.md#client-app-issued-certificate
         docs/client-app-register.md: admin/client-apps.md#client-app-register

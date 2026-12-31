@@ -20,7 +20,7 @@
 - **Opened from:** `client-apps` (Register app, or Edit on a row). One form for both, in three tabs. One Save button saves every tab.
 - **General:** name and description; the app's logo and intro text on the sign-in pages; navbar tile; secret, certificate and attributes.
 - **Sign-in:** sites that may show the sign-in form, two-step verification time, the login form, OpenID Connect and SAML 2.0.
-- **Permissions and API:** what the app may use, the API it can call, email limit, disabled users, permission sets, groups and attributes. The `teams` scope lets the app create its own teams (Premium); see [Teams](teams.md).
+- **Permissions and API:** what the app may use, the API it can call, email limit, team limit (`client-app-team-limit`, with the `teams` scope), disabled users, permission sets, groups and attributes. The `teams` scope lets the app create its own teams (Premium); see [Teams](teams.md).
 - **Button:** Register or Save. Cancel closes without saving. Rotate key, Turn off, the secret buttons and Permissions act at once.
 
 ## App credentials {#client-app-credentials}
@@ -87,6 +87,9 @@ Whether the app has a tile in the navbar, and its launch address.
 
 ### Daily email limit {#client-app-email-limit}
 Shown when the email scope is ticked: the most messages the app may send in a day.
+
+### Team limit {#client-app-team-limit}
+Shown when the teams scope is ticked: the most teams this app may hold (1 to 100000, default 100). Ended teams count until an admin deletes them. Lowering the limit does not remove existing teams; it only stops new ones.
 
 ## <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page {#sign-in-page}
 One look for every client app, opened with the **<span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span> sign-in page** button above the app list. Every page ends with "Powered by <span class="qd-name"><span class="qd-quell">quell</span><span class="qd-dap">DAP</span></span>".
