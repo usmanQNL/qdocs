@@ -13,13 +13,19 @@ answers 403.
 - Every team call needs the user's QuellDAP access token from the sign-in, in the `X-QuellDAP-User-Token` header.
   The token must belong to an enabled user of your app. Background jobs cannot create teams.
 - `POST /api/teams` with `name` and `description`. The description is required. `endDate` (YYYY-MM-DD) is optional.
-- The name cannot match an AD group or an admin-made group, ignoring case. Two apps can each have a team with the same
-  name. Each app can have up to 100 teams.
+- The name cannot match an AD group or an admin-made group, ignoring case. Teams may share a name, in one app or across
+  apps; the team's ID tells them apart. Each app can have up to 100 teams.
 
 ## Who may change a team
 
-The **owner** is the user who created it. Only the owner can change the description or end date, add or remove
-members, or delete the team. The creator is recorded and never changes. The name cannot be changed.
+The **owner** is the user who created it. Only the owner can rename the team (same name check), change the description
+or end date, add or remove members, or delete the team. The creator is recorded and never changes.
+
+## Hand a team over
+
+The owner offers the team to another user with `POST /api/teams/{id}/transfer`. The team stays with the owner until that
+user accepts with `POST /api/teams/{id}/transfer/accept`, or turns it down with `.../transfer/decline`. The offered user
+finds waiting offers with `GET /api/teams/pending/for-me`.
 
 ## End dates
 
@@ -32,7 +38,11 @@ After its end date a team is disabled. It stops counting in every membership che
 | `POST /api/teams` | Create a team for the signed-in user. |
 | `GET /api/teams` | The app's teams. |
 | `GET /api/teams/{id}` | One team. |
-| `PATCH /api/teams/{id}` | Owner only: change the description or end date. |
+| `PATCH /api/teams/{id}` | Owner only: rename, or change the description or end date. |
+| `POST /api/teams/{id}/transfer` | Owner only: offer the team to a user. |
+| `POST /api/teams/{id}/transfer/accept` | The offered user becomes the owner. |
+| `POST /api/teams/{id}/transfer/decline` | The offered user declines. |
+| `GET /api/teams/pending/for-me` | Teams offered to the signed-in user. |
 | `DELETE /api/teams/{id}` | Owner only: delete the team. |
 | `POST /api/teams/{id}/members` | Owner only: add members by user GUID. |
 | `DELETE /api/teams/{id}/members` | Owner only: remove members by user GUID. |
@@ -44,6 +54,5 @@ The full list with auth and licence is in the API reference.
 
 - Teams work for apps that sign users in through **OpenID Connect**. Support for the hosted login forms is coming.
 - A sign-out takes effect when the user's access token expires, which is 15 minutes by default.
-- Ownership transfer is not available through the API yet. An admin can change the owner in the Admin UI.
-- Without the Premium licence, every team route answers 402, including reads and changes. Admins can still manage teams
-  in the Admin UI.
+- Without the Premium licence, creating a team answers 402. Existing teams keep working, and admins manage them in the
+  Admin UI either way.

@@ -8,6 +8,7 @@
 - **Columns:** Name, App, Owner, End date, Status (active, or disabled after its end date).
 - **Members:** the Members button opens a team's members. Add a member by GUID, sAMAccountName or mail address, or remove one. Admins can do this for any team.
 - **Owner:** type a user and save to make them the owner. Admins can do this at any time.
+- **Rename:** rename a team from its row. The same name rules apply as for the app.
 - **End date:** change it, or clear it so the team never ends.
 - **Delete:** removes the team after a confirmation.
 - **Kept teams:** when an app is deleted you choose whether its teams stay (run by admins from here) or are deleted with it.
